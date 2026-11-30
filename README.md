@@ -14,7 +14,7 @@ Two USB adapters for battery-management bench work. Both connect a host PC to is
 | Board | 82 × 64 mm, 4 layers | 216 × 120 mm, 6 layers |
 | Prototype files | [Nano Gerbers, BOM and CPL](manufacturing/prototype/R0E/) | [Teensy Gerbers, BOM and CPL](manufacturing/prototype/T41-R0C/) |
 
-> **Prototype status.** Both boards pass their recorded KiCad ERC, DRC and schematic-parity checks. Every JLCPCB part on both BOMs was in stock on 2026-11-24. Hardware bring-up and insulation qualification are pending. The 1,000 V DC pack and 3 m isoSPI cable targets remain unqualified. The manufacturing files are for prototype review. See the [bench verification plan](tests/verification-plan.md).
+> **Prototype status.** Both boards pass their recorded KiCad ERC, DRC and schematic-parity checks. Every JLCPCB part on both BOMs was in stock on 2026-11-24. On 2026-11-30 the Nano BOM was updated for a 10-board order: JLCPCB now assembles every part, through-hole included. Hardware bring-up and insulation qualification are pending. The 1,000 V DC pack and 3 m isoSPI cable targets remain unqualified. The manufacturing files are for prototype review. See the [bench verification plan](tests/verification-plan.md).
 
 ## Nano R4 adapter (R0E)
 
@@ -76,6 +76,6 @@ R0C replaces the same three out-of-stock parts as the Nano R0E ([T41-R0C notes](
 
 The PCB rules require **8 mm copper clearance** around each floating isoSPI cable domain. The **1 kV DC** transformer working rating applies to the HM1238NLTP, which provides basic insulation. Protective insulation still needs to be established for the complete system, including PCB creepage, mounting, cables and enclosure. The CAN ports are intended for low-voltage CAN networks.
 
-On 2026-11-24 JLCPCB stocked every part. The scarcest parts limit an order to about 23 Teensy boards or 139 Nano boards ([stock list](docs/components.md#stock-check-2026-11-24)). Recheck stock, placement rotations, through-hole assembly and socket fit before ordering. See the [design decisions](docs/decisions.md) and [manufacturing workflow](manufacturing/README.md).
+On 2026-11-24 JLCPCB stocked every part. On 2026-11-30 the Nano BOM covered 10 boards, with ISO1042DWR (83) the scarcest part ([Nano stock check](docs/components.md#stock-check-2026-11-30-nano-r0e-10-boards)). The Teensy BOM still lists the isoSPI terminal as C480516, with 2 left; switch it to C5183929, the same Phoenix part, before ordering Teensy boards ([stock list](docs/components.md#stock-check-2026-11-24)). Recheck stock, placement rotations, through-hole assembly and socket fit before ordering. See the [design decisions](docs/decisions.md) and [manufacturing workflow](manufacturing/README.md).
 
 No license has been selected yet; see [publication notes](docs/publication.md).

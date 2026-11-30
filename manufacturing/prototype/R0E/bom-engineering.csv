@@ -16,11 +16,11 @@ C14,10uF,CL31B106KAHNNNE,C_1206_3216Metric,C14860,SMT
 D1,PESD2CANFD24V-TR,PESD2CANFD24V-TR,SOT-23,C552486,SMT
 D2,SS14,SS14,D_SMA,C2480,SMT
 D3,SS14,SS14,D_SMA,C2480,SMT
-J1,Nano R4 analog socket,SSW-115-01-G-S,PinSocket_1x15_P2.54mm_Vertical,,THT
-J2,Nano R4 digital socket,SSW-115-01-G-S,PinSocket_1x15_P2.54mm_Vertical,,THT
-J3,CAN screw terminal,1715734,"TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal",C480520,THT
-J4,MAIN screw terminal,1715721,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",C480516,THT
-J5,AUX screw terminal,1715721,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",C480516,THT
+J1,Nano R4 analog socket,KH-2.54FH-1X15P-H8.5,PinSocket_1x15_P2.54mm_Vertical,C2932676,THT
+J2,Nano R4 digital socket,KH-2.54FH-1X15P-H8.5,PinSocket_1x15_P2.54mm_Vertical,C2932676,THT
+J3,CAN screw terminal,KF128-5.08-3P-AA,"TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal",C474953,THT
+J4,MAIN screw terminal,1715721,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",C5183929,THT
+J5,AUX screw terminal,1715721,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",C5183929,THT
 R1,10k,1206W4F1002T5E,R_1206_3216Metric,C17902,SMT
 R2,10k,1206W4F1002T5E,R_1206_3216Metric,C17902,SMT
 R3,100R,RC1206FR-07100RL,R_1206_3216Metric,C137392,SMT

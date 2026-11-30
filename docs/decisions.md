@@ -74,3 +74,13 @@ JLCPCB no longer stocked three parts, so they were replaced with stocked parts o
 | TLV76750DGNR → TPS7A1650QDGNRQ1 | Same package and copper. Pin 2 and pin 6 have no internal connection on this part. Rated 100 mA against a 75 mA load |
 | HM1238NLTP pin 1 | The drawing has no pin-1 mark. The part is symmetric and fits only one way round; check it in the JLCPCB placement preview |
 | EG1218 and ISO1042DWR stock | 139 and 206. ISO1042BDWR (C2671499) is a drop-in second source |
+
+## Stock review 2026-11-30 (Nano R0E, 10 boards)
+
+| Change | Disposition |
+|---|---|
+| J4/J5 1715721 listing C480516 (2 left) → C5183929 | Same Phoenix part under another JLCPCB listing |
+| J3 Phoenix 1715734 (3 left) → Kefa KF128-5.08-3P-AA | Same pitch and holes; body 0.9 mm deeper, still on the board. Low-voltage CAN only |
+| J1/J2 SSW-115-01-G-S (no JLCPCB code) → KH-2.54FH-1X15P-H8.5 | Standard 1 × 15, 2.54 mm, 8.5 mm socket; fits the Nano R4 with headers |
+| Through-hole assembly | All THT parts now in the JLCPCB BOM and CPL. Needs Standard PCBA; check THT orientation in the preview |
+| Teensy T41-R0C | Still lists C480516 for six terminals. Switch it to C5183929 before ordering Teensy boards |

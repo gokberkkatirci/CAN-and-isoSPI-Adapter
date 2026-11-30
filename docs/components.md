@@ -1,6 +1,39 @@
 # Component selection and sourcing
 
-This page covers the current revisions: the **Nano R4 adapter R0E** and the **Teensy 4.1 adapter T41-R0C**. Every JLCPCB part on both BOMs was checked on its JLCPCB part page on **2026-11-24**. The quantities are availability snapshots, not reservations. Recheck stock when you order. Technical ratings come from the manufacturer datasheets, not from marketplace descriptions.
+This page covers the current revisions: the **Nano R4 adapter R0E** and the **Teensy 4.1 adapter T41-R0C**. Every JLCPCB part on both BOMs was checked on its JLCPCB part page on **2026-11-24**. The quantities are availability snapshots, not reservations. Recheck stock when you order. Technical ratings come from the manufacturer datasheets, not from marketplace descriptions. The Nano R0E BOM was rechecked for a 10-board order on **2026-11-30**.
+
+## Stock check 2026-11-30 (Nano R0E, 10 boards)
+
+Checked through JLCPCB's parts search for an order of 10 Nano boards, after the [BOM update](#nano-r0e-bom-update-2026-11-30). Every line covers the order. JLCPCB adds its own attrition spares to the quote.
+
+| Ref | MPN | JLCPCB | Per board | For 10 | Stock |
+|---|---|---|---:|---:|---:|
+| U2 | ISO1042DWR | [C1848126](https://jlcpcb.com/partdetail/C1848126) | 1 | 10 | 83 |
+| SW1 (THT) | EG1218 | [C273394](https://jlcpcb.com/partdetail/C273394) | 1 | 10 | 96 |
+| T1, T2 | HM1238NLTP-CND | [C49230397](https://jlcpcb.com/partdetail/C49230397) | 2 | 20 | 749 |
+| T3 | MXPP6-3K6110 | [C19943838](https://jlcpcb.com/partdetail/C19943838) | 1 | 10 | 1,820 |
+| J4, J5 (THT) | Phoenix 1715721 (MKDS 1,5/ 2-5,08) | [C5183929](https://jlcpcb.com/partdetail/C5183929) | 2 | 20 | 2,457 |
+| U5 | TPS7A1650QDGNRQ1 | [C2832237](https://jlcpcb.com/partdetail/C2832237) | 1 | 10 | 2,483 |
+| U1 | ADBMS6822WCCSZ-RL | [C19190031](https://jlcpcb.com/partdetail/C19190031) | 1 | 10 | 4,986 |
+| J1, J2 (THT) | KH-2.54FH-1X15P-H8.5 | [C2932676](https://jlcpcb.com/partdetail/C2932676) | 2 | 20 | 6,110 |
+| J3 (THT) | KF128-5.08-3P-AA | [C474953](https://jlcpcb.com/partdetail/C474953) | 1 | 10 | 8,857 |
+| U4 | SN6505BDBVR | [C74518](https://jlcpcb.com/partdetail/C74518) | 1 | 10 | 14,178 |
+| D1 | PESD2CANFD24V-TR | [C552486](https://jlcpcb.com/partdetail/C552486) | 1 | 10 | 18,783 |
+| U3 | TPS2553DBVR | [C55266](https://jlcpcb.com/partdetail/C55266) | 1 | 10 | 36,325 |
+| R10 | 1206W4F8202T5E | [C17979](https://jlcpcb.com/partdetail/C17979) | 1 | 10 | 59,344 |
+| R5, R6 | 1206W4F2400T5E | [C17961](https://jlcpcb.com/partdetail/C17961) | 2 | 20 | 66,494 |
+| R9 | 1206W4F1003T5E | [C17900](https://jlcpcb.com/partdetail/C17900) | 1 | 10 | 885,332 |
+| D2, D3 | SS14 | [C2480](https://jlcpcb.com/partdetail/C2480) | 2 | 20 | 965,236 |
+| R3, R4 | RC1206FR-07100RL | [C137392](https://jlcpcb.com/partdetail/C137392) | 2 | 20 | 1,356,099 |
+| C3, C4, C9, C11, C13, C14 | CL31B106KAHNNNE | [C14860](https://jlcpcb.com/partdetail/C14860) | 6 | 60 | 1,488,625 |
+| R1, R2, R7, R8 | 1206W4F1002T5E | [C17902](https://jlcpcb.com/partdetail/C17902) | 4 | 40 | 1,886,599 |
+| C1, C2, C5–C8, C10, C12 | CL31B104KBCNNNC | [C24497](https://jlcpcb.com/partdetail/C24497) | 8 | 80 | 2,100,182 |
+
+ISO1042DWR is the part to watch: it fell from 206 to 83 in six days. ISO1042BDWR ([C2671499](https://jlcpcb.com/partdetail/C2671499)) has the same package and pinout if it runs out.
+
+JLCPCB lists C552486 as "SC-70", but the Nexperia datasheet behind the listing is the SOT23 PESD2CANFD24V-T (pins 1 and 2 cathodes, pin 3 common), which matches the footprint.
+
+The Teensy T41-R0C BOM still uses C480516 for its six isoSPI terminals, with only 2 left. Switch it to C5183929, the same Phoenix 1715721, before ordering Teensy boards.
 
 ## Stock check 2026-11-24
 
@@ -93,6 +126,14 @@ If the margin is too small, the **MXPP6-3K6130** ([C55233146](https://jlcpcb.com
 The TPS7A16-Q1 uses the same HVSSOP-8 (DGN) package as the TLV76750DGNR, with OUT on pin 1, GND on pin 4, EN on pin 5 and IN on pin 8. On the fixed 5 V version, pin 2 (FB/NC) and pin 6 have **no internal connection**, so the existing copper can stay: pin 2 remains on OUT and pin 6 on GND. PG (pin 3, open drain) and DELAY (pin 7) are left open, which the datasheet allows. EN is tied to IN, which meets the rule that V_EN must not exceed V_IN.
 
 It is rated for 100 mA, with a current limit of at least 101 mA. The ISO1042 bus side takes at most 73 mA when dominant, and the port LED about 1.5 mA. The 10 µF input and output capacitors meet the datasheet minimum of 2.2 µF on the output. Dropout is 60 mV at 20 mA. The TPS7A16-Q1 costs about $4.80 against $0.80 for the TLV76750, which is acceptable for lab quantities.
+
+### Nano R0E BOM update 2026-11-30
+
+JLCPCB had only 3 of the Phoenix 1715734 CAN terminal and 2 of the 1715721 isoSPI terminal (listing C480516) left, and the Samtec Nano sockets had no JLCPCB code. These parts were replaced on the same footprints, so the copper and Gerbers did not change. All through-hole parts now carry a JLCPCB code, and the R0E order files include them for assembly.
+
+- **J1, J2: Kinghelm KH-2.54FH-1X15P-H8.5** ([C2932676](https://jlcpcb.com/partdetail/C2932676)). 1 × 15 female header, 2.54 mm pitch, 8.5 mm tall, gold flash, 0.64 mm square contacts. The recommended Ø1.02 mm hole matches the 1.0 mm footprint holes. The Nano R4 with headers (ABX00143) plugs straight in.
+- **J3: Cixi Kefa KF128-5.08-3P-AA** ([C474953](https://jlcpcb.com/partdetail/C474953)). No Phoenix 3-pole MKDS part is stocked. The KF128 has the same 5.08 mm pitch. Its 0.8 × 0.9 mm pins fit the 1.3 mm holes (the maker recommends 1.4 mm). The body is 10.7 mm deep and 14.1 mm tall, against 9.8 and 13.8 mm for the Phoenix part, and the pin row sits 5.3–5.4 mm from either face instead of 4.6 mm from the wire side. On the board the wire-side face moves about 0.8 mm toward the left edge and stays 0.5 mm inside it; no part sits behind it. Rated 250 V / 24 A (IEC) and 300 V (UL), enough for the low-voltage CAN port.
+- **J4, J5: Phoenix 1715721, listing C5183929.** JLCPCB lists the same terminal a second time as "MKDS 1,5/ 2-5,08" ([C5183929](https://jlcpcb.com/partdetail/C5183929)). The datasheet attached to that listing is the Phoenix 1715721 sheet. Only the C-code changes.
 
 ## History
 

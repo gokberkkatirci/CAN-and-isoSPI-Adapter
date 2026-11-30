@@ -1022,7 +1022,7 @@
 				)
 			)
 		)
-		(property "MPN" "SSW-115-01-G-S"
+		(property "MPN" "KH-2.54FH-1X15P-H8.5"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1034,7 +1034,7 @@
 				)
 			)
 		)
-		(property "JLCPCB Part #" ""
+		(property "JLCPCB Part #" "C2932676"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -3464,7 +3464,7 @@
 				)
 			)
 		)
-		(property "JLCPCB Part #" "C480516"
+		(property "JLCPCB Part #" "C5183929"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5307,7 +5307,7 @@
 				)
 			)
 		)
-		(property "MPN" "1715734"
+		(property "MPN" "KF128-5.08-3P-AA"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5319,7 +5319,7 @@
 				)
 			)
 		)
-		(property "JLCPCB Part #" "C480520"
+		(property "JLCPCB Part #" "C474953"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -8056,7 +8056,7 @@
 				)
 			)
 		)
-		(property "JLCPCB Part #" "C480516"
+		(property "JLCPCB Part #" "C5183929"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -8854,7 +8854,7 @@
 				)
 			)
 		)
-		(property "MPN" "SSW-115-01-G-S"
+		(property "MPN" "KH-2.54FH-1X15P-H8.5"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -8866,7 +8866,7 @@
 				)
 			)
 		)
-		(property "JLCPCB Part #" ""
+		(property "JLCPCB Part #" "C2932676"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
