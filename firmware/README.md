@@ -6,6 +6,8 @@ Two USB-serial bridge sketches: [Nano R4 adapter](#nano-r4-adapter) and [Teensy 
 
 The sketch in [CanIsoSpiAdapter](CanIsoSpiAdapter/CanIsoSpiAdapter.ino) exposes Classical CAN and raw isoSPI transfers over the Nano R4's native USB serial port. It is intended for bench bring-up on R0A to R0E. It uses the Arduino UNO R4 core's bundled CAN and SPI libraries.
 
+To flash a board and connect it step by step, see the [Nano R4 user manual](../docs/user-manual-nano-r4.md). For CAN in depth (protocol, timing, limits, error codes, bus safety, Python reference), see the [CAN guide](../docs/can-guide.md). [tools](tools/) has a read-only board check and a receive-only CAN listener.
+
 ### Build and flash
 
 In Arduino IDE, install **Arduino UNO R4 Boards 1.6.0** in Boards Manager, select **Arduino Nano R4** and the Nano's USB port, open the sketch and select Upload. The [Arduino Nano R4 documentation](https://docs.arduino.cc/hardware/nano-r4/) has board setup and recovery information.
@@ -24,6 +26,8 @@ Replace `YOUR_PORT` with the port from `board list`. Use a data-capable USB-C ca
 
 ### USB serial commands
 
+For host and GUI development (session rules, error handling, polling and an example CANopen bus), see the [host communication guideline](../docs/host-protocol.md) and the [CAN guide](../docs/can-guide.md).
+
 Open the port with DTR asserted. Arduino Serial Monitor can use **115200** and **Newline**. USB CDC ignores the numeric baud rate. Send one ASCII command at a time and wait for its `OK` or `ERR` response. Commands are case sensitive. Numbers are decimal unless marked hex.
 
 | Command | Behavior |
@@ -40,9 +44,24 @@ At reset both isoSPI chip selects are high and CAN power is off. A reported CAN 
 
 isoSPI is SPI mode 0, MSB first. Clock options are 100 kHz, 500 kHz, 1 MHz and 2 MHz. Begin with a low-energy fixture and a short cable. Validate 2 MHz with the actual slave board before use. The example above reads ADBMS1818 cell register group A from a single device. The command and PEC are `000407C2` followed by eight dummy bytes. Discard the four bytes received while sending the command and check the PEC on the remaining register response. The firmware handles the electrical transport. The host supplies command framing and PEC, configures acquisition, and interprets monitor data. [ADBMS1818 data sheet](https://www.analog.com/media/en/technical-documentation/data-sheets/adbms1818.pdf) · [ADBMS6822 data sheet](https://www.analog.com/media/en/technical-documentation/data-sheets/adbms6821-adbms6822.pdf)
 
-### Verification status
+### Onboard LED indicators
 
-Compiled for `arduino:renesas_uno:nanor4` with Arduino CLI 1.5.1 and core 1.6.0. The compiler emitted warnings from the Arduino core and bundled CAN library. No Nano R4 USB port was present during validation, so upload, CAN traffic, and isoSPI timing remain bench checks.
+The Nano R4 LEDs work without the carrier PCB. The separate built-in LED flashes briefly once per second while the main loop runs. The RGB LED shows:
+
+| Pattern | Meaning |
+|---|---|
+| Red, green, blue, cyan, magenta, white (300 ms each) | Startup colour test, or `LED TEST` command |
+| Short blue flash every two seconds | Running, waiting for a USB serial session (DTR) |
+| Solid blue | USB serial session open, CAN closed |
+| Solid green | CAN controller open; this does not prove a working physical bus |
+| White pulse | `PING`, CAN frame queued, or CAN frame read by the host |
+| Cyan / magenta pulse | MAIN / AUX SPI transfer; this does not verify a slave response |
+| Red for one second | Command error or CAN driver error |
+| Repeating red flash | Latched CAN supply fault |
+
+`LED TEST` returns `OK LED TEST` and previews the colours without enabling CAN or clocking SPI. Fault indication takes priority over activity and the colour test. Activity pulses last 180 ms; LED updates add no delays. WAKE, INTR and fault inputs can float without the PCB, so their levels are not hardware validation.
+
+USB receive flushing is guarded by USB readiness so it never targets an unconfigured endpoint during enumeration.
 
 ## Teensy 4.1 adapter
 

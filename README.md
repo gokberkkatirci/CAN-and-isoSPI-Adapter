@@ -39,6 +39,8 @@ Orient the board with USB-C at the top. The left terminal is marked **CAN H**, *
 R0E replaces three parts that JLCPCB no longer stocked: the isoSPI transformers (now HM1238NLTP), the CAN supply transformer (now MXPP6-3K6110) and the CAN LDO (now TPS7A1650-Q1). See the [R0E notes](docs/r0e.md). Mounting hole H3 is close to the AUX terminal and must take **nylon hardware only**; the silkscreen says so ([R0D notes](docs/r0d.md)).
 
 - [KiCad project](hardware/kicad/CAN_isoSPI_adapter.kicad_pro), [schematic](hardware/kicad/CAN_isoSPI_adapter.kicad_sch) and [routed PCB](hardware/kicad/CAN_isoSPI_adapter.kicad_pcb)
+- [User manual](docs/user-manual-nano-r4.md) — flashing, checking, wiring, connecting to CAN and isoSPI
+- [CAN guide](docs/can-guide.md) — the CAN side in detail: protocol, timing, limits, error codes, bus safety, Python reference (written for people and AI agents)
 - [Nano R4 firmware](firmware/README.md#nano-r4-adapter)
 - [R0E fabrication files](manufacturing/prototype/R0E/README.md) and [checks](tests/R0E/)
 

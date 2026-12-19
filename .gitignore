@@ -20,3 +20,5 @@ manufacturing/draft/
 tests/results/local/
 docs/private/
 hardware/kicad/models/vendor/
+# Compiled firmware is not published (see docs/publication.md)
+firmware/releases/
