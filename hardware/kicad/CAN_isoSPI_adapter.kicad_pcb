@@ -11271,7 +11271,7 @@
 		(effects
 			(font
 				(size 0.8 0.8)
-				(thickness 0.12)
+				(thickness 0.15)
 			)
 		)
 	)
@@ -11526,6 +11526,474 @@
 				(size 1.55 1.55)
 				(thickness 0.15)
 			)
+		)
+	)
+	(gr_text "3-pin terminal, top"
+		(locked yes)
+		(at 88 68.268 0)
+		(layer "B.SilkS")
+		(uuid "1419a50d-b895-43fd-8651-79c4130522ab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "to bottom: H, L, GND"
+		(locked yes)
+		(at 88 69.888 0)
+		(layer "B.SilkS")
+		(uuid "2a935149-733b-4a04-a392-cc0ce9b326c3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "GND = isolated CAN"
+		(locked yes)
+		(at 88 71.508 0)
+		(layer "B.SilkS")
+		(uuid "e3940f94-895f-445b-9a47-27ff658ae156")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "ground, not USB GND"
+		(locked yes)
+		(at 88 73.128 0)
+		(layer "B.SilkS")
+		(uuid "8ba1e5c1-2927-4104-a36c-a3d83a4aa66b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "120R switch:"
+		(locked yes)
+		(at 88 74.748 0)
+		(layer "B.SilkS")
+		(uuid "52cbc66e-641d-4372-9743-9aec5a1860d5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "bus end  -> 120R"
+		(locked yes)
+		(at 88 76.368 0)
+		(layer "B.SilkS")
+		(uuid "a23f7869-8625-493e-98c4-1162a7348de3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "mid-bus -> OFF"
+		(locked yes)
+		(at 88 77.988 0)
+		(layer "B.SilkS")
+		(uuid "7e284ae7-07fb-4826-8375-7d60e5650da3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "Up to 1 Mbit/s,"
+		(locked yes)
+		(at 88 79.608 0)
+		(layer "B.SilkS")
+		(uuid "3f9f6eef-10f0-4ab4-ac69-cffa6bf8f3fd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "low-voltage CAN only"
+		(locked yes)
+		(at 88 81.228 0)
+		(layer "B.SilkS")
+		(uuid "435bacf7-53ae-4343-8cd0-126302eb98a7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "Upper terminal: MAIN"
+		(locked yes)
+		(at 124 68.268 0)
+		(layer "B.SilkS")
+		(uuid "bd161b77-77b8-483c-9453-4d99033798a1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "Lower terminal: AUX"
+		(locked yes)
+		(at 124 69.888 0)
+		(layer "B.SilkS")
+		(uuid "e92d940b-2437-429d-9df9-8592032c92e0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "Top pin +, bottom -"
+		(locked yes)
+		(at 124 71.508 0)
+		(layer "B.SilkS")
+		(uuid "2da1d6a8-fcad-42eb-a053-3ac93bfb82bd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "+ to +, - to -"
+		(locked yes)
+		(at 124 73.128 0)
+		(layer "B.SilkS")
+		(uuid "25e4825a-8432-4794-a5c6-46f6b15d6325")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "Twisted pair only"
+		(locked yes)
+		(at 124 74.748 0)
+		(layer "B.SilkS")
+		(uuid "46345070-96fe-4928-bfb4-3991021c5c4f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "Pairs float: never"
+		(locked yes)
+		(at 124 76.368 0)
+		(layer "B.SilkS")
+		(uuid "0164900f-345a-40b4-9b77-196911cf3bea")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "connect to any GND"
+		(locked yes)
+		(at 124 77.988 0)
+		(layer "B.SilkS")
+		(uuid "7abc53e2-87d9-4dbe-b75d-d2936f6fc6cb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "+"
+		(locked yes)
+		(at 129.199999 79.46 0)
+		(layer "B.SilkS")
+		(uuid "ef58b235-8338-4405-a988-de884d26324a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "MAIN"
+		(locked yes)
+		(at 129.199999 82 0)
+		(layer "B.SilkS")
+		(uuid "94f3a338-1102-4507-a6fa-86dad4a67ec9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "-"
+		(locked yes)
+		(at 129.199999 84.54 0)
+		(layer "B.SilkS")
+		(uuid "05f17400-119e-4c72-954f-8b4dab87cc37")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "+"
+		(locked yes)
+		(at 129.199999 97.46 0)
+		(layer "B.SilkS")
+		(uuid "90a3489d-234a-459c-96cc-61b0967074ea")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "AUX"
+		(locked yes)
+		(at 129.199999 100 0)
+		(layer "B.SilkS")
+		(uuid "dff8b6e1-6eb9-4d17-9155-028cd6af104b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "-"
+		(locked yes)
+		(at 129.199999 102.54 0)
+		(layer "B.SilkS")
+		(uuid "5caca750-95a3-4e57-897c-32f89afb6789")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "H"
+		(locked yes)
+		(at 63.2 70 0)
+		(layer "B.SilkS")
+		(uuid "c62840bd-8adf-4df6-b804-8f9c355bf0d5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify right mirror)
+		)
+	)
+	(gr_text "L"
+		(locked yes)
+		(at 63.2 75.08 0)
+		(layer "B.SilkS")
+		(uuid "168aec61-3daa-4417-8b0e-4b4a4a3fd88a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify right mirror)
+		)
+	)
+	(gr_text "GND"
+		(locked yes)
+		(at 63.2 80.16 0)
+		(layer "B.SilkS")
+		(uuid "8adaf8a3-5614-473f-9fd9-261d8e87ff70")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify right mirror)
+		)
+	)
+	(gr_text "1  Load the adapter firmware onto an Arduino Nano R4."
+		(locked yes)
+		(at 124.6 97.568 0)
+		(layer "B.SilkS")
+		(uuid "f3c8d643-6b11-4c9e-baa0-dbe56d4c47ad")
+		(effects
+			(font
+				(size 1.1 1.1)
+				(thickness 0.17)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "2  Plug the Nano into the two sockets, USB-C at the board"
+		(locked yes)
+		(at 124.6 99.35 0)
+		(layer "B.SilkS")
+		(uuid "04a31c95-e520-4d1e-9ace-32847b6fcd13")
+		(effects
+			(font
+				(size 1.1 1.1)
+				(thickness 0.17)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "    edge, every pin in. Never plug it in shifted by a pin."
+		(locked yes)
+		(at 124.6 101.131999 0)
+		(layer "B.SilkS")
+		(uuid "12e62035-369a-472e-9510-8da9ebb00497")
+		(effects
+			(font
+				(size 1.1 1.1)
+				(thickness 0.17)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "3  Wire CAN and isoSPI (notes above), set the 120R switch."
+		(locked yes)
+		(at 124.6 102.913999 0)
+		(layer "B.SilkS")
+		(uuid "baf381ed-9b34-4cf3-9be0-fe8fa8a8dcc4")
+		(effects
+			(font
+				(size 1.1 1.1)
+				(thickness 0.17)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "4  Plug the Nano USB-C into the PC. USB powers everything."
+		(locked yes)
+		(at 124.6 104.695999 0)
+		(layer "B.SilkS")
+		(uuid "8c107cbf-fe64-47a7-b9cb-93b54a591559")
+		(effects
+			(font
+				(size 1.1 1.1)
+				(thickness 0.17)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "5  Mount on M3 standoffs. Hole next to AUX: NYLON ONLY."
+		(locked yes)
+		(at 124.6 106.477999 0)
+		(layer "B.SilkS")
+		(uuid "63a45179-3b59-4b2e-850c-f95b5d7d0a3d")
+		(effects
+			(font
+				(size 1.1 1.1)
+				(thickness 0.17)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "!  isoSPI wires can carry battery HIGH VOLTAGE."
+		(locked yes)
+		(at 124.6 108.259999 0)
+		(layer "B.SilkS")
+		(uuid "dfb5af50-9553-4484-adb6-56ea30599de0")
+		(effects
+			(font
+				(size 1.1 1.1)
+				(thickness 0.17)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "    Unplug the pack before touching any terminal."
+		(locked yes)
+		(at 124.6 110.041999 0)
+		(layer "B.SilkS")
+		(uuid "a0f962ad-e7eb-45c6-9b4e-bc5c117e3904")
+		(effects
+			(font
+				(size 1.1 1.1)
+				(thickness 0.17)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "CAN"
+		(locked yes)
+		(at 88 66 0)
+		(layer "B.SilkS")
+		(uuid "a0ac363a-02a9-4a93-ae4d-92957c405441")
+		(effects
+			(font
+				(size 1.4 1.4)
+				(thickness 0.22)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "isoSPI"
+		(locked yes)
+		(at 124 66 0)
+		(layer "B.SilkS")
+		(uuid "4c036d6d-6366-43a7-bd95-11e17af2d38f")
+		(effects
+			(font
+				(size 1.4 1.4)
+				(thickness 0.22)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "QUICK START"
+		(locked yes)
+		(at 124.6 95.3 0)
+		(layer "B.SilkS")
+		(uuid "234cea71-72da-4d6a-a478-19e185868561")
+		(effects
+			(font
+				(size 1.4 1.4)
+				(thickness 0.22)
+			)
+			(justify left top mirror)
 		)
 	)
 	(segment
@@ -19408,6 +19876,29 @@
 				(xy 100.029496 99.904525) (xy 100.001719 99.850008) (xy 100.0005 99.834521) (xy 100.0005 99.765477)
 				(xy 100.019407 99.707286) (xy 100.02949 99.69548) (xy 100.305108 99.419861) (xy 100.359623 99.392085)
 			)
+		)
+	)
+	(group "back-guide"
+		(uuid "ff949687-38cb-4b00-ad45-1d1f63295b9d")
+		(locked yes)
+		(members "0164900f-345a-40b4-9b77-196911cf3bea" "04a31c95-e520-4d1e-9ace-32847b6fcd13"
+			"05f17400-119e-4c72-954f-8b4dab87cc37" "12e62035-369a-472e-9510-8da9ebb00497"
+			"1419a50d-b895-43fd-8651-79c4130522ab" "168aec61-3daa-4417-8b0e-4b4a4a3fd88a"
+			"234cea71-72da-4d6a-a478-19e185868561" "25e4825a-8432-4794-a5c6-46f6b15d6325"
+			"2a935149-733b-4a04-a392-cc0ce9b326c3" "2da1d6a8-fcad-42eb-a053-3ac93bfb82bd"
+			"3f9f6eef-10f0-4ab4-ac69-cffa6bf8f3fd" "435bacf7-53ae-4343-8cd0-126302eb98a7"
+			"46345070-96fe-4928-bfb4-3991021c5c4f" "4c036d6d-6366-43a7-bd95-11e17af2d38f"
+			"52cbc66e-641d-4372-9743-9aec5a1860d5" "5caca750-95a3-4e57-897c-32f89afb6789"
+			"63a45179-3b59-4b2e-850c-f95b5d7d0a3d" "7abc53e2-87d9-4dbe-b75d-d2936f6fc6cb"
+			"7e284ae7-07fb-4826-8375-7d60e5650da3" "8adaf8a3-5614-473f-9fd9-261d8e87ff70"
+			"8ba1e5c1-2927-4104-a36c-a3d83a4aa66b" "8c107cbf-fe64-47a7-b9cb-93b54a591559"
+			"90a3489d-234a-459c-96cc-61b0967074ea" "94f3a338-1102-4507-a6fa-86dad4a67ec9"
+			"a0ac363a-02a9-4a93-ae4d-92957c405441" "a0f962ad-e7eb-45c6-9b4e-bc5c117e3904"
+			"a23f7869-8625-493e-98c4-1162a7348de3" "baf381ed-9b34-4cf3-9be0-fe8fa8a8dcc4"
+			"bd161b77-77b8-483c-9453-4d99033798a1" "c62840bd-8adf-4df6-b804-8f9c355bf0d5"
+			"dfb5af50-9553-4484-adb6-56ea30599de0" "dff8b6e1-6eb9-4d17-9155-028cd6af104b"
+			"e3940f94-895f-445b-9a47-27ff658ae156" "e92d940b-2437-429d-9df9-8592032c92e0"
+			"ef58b235-8338-4405-a988-de884d26324a" "f3c8d643-6b11-4c9e-baa0-dbe56d4c47ad"
 		)
 	)
 	(embedded_fonts no)

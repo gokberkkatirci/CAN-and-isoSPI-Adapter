@@ -29,7 +29,9 @@ Checked through JLCPCB's parts search for an order of 10 Nano boards, after the 
 | R1, R2, R7, R8 | 1206W4F1002T5E | [C17902](https://jlcpcb.com/partdetail/C17902) | 4 | 40 | 1,886,599 |
 | C1, C2, C5–C8, C10, C12 | CL31B104KBCNNNC | [C24497](https://jlcpcb.com/partdetail/C24497) | 8 | 80 | 2,100,182 |
 
-ISO1042DWR is the part to watch: it fell from 206 to 83 in six days. ISO1042BDWR ([C2671499](https://jlcpcb.com/partdetail/C2671499)) has the same package and pinout if it runs out.
+**Recheck 2026-12-02:** every line still covers 10 boards. The quantities that moved most: EG1218 80 (now the scarcest), Phoenix 1715721 / C5183929 800 (from 2,457), ISO1042DWR 378 (from 83), HM1238NLTP 749.
+
+ISO1042DWR was the part to watch on 2026-11-30: it fell from 206 to 83 in six days. ISO1042BDWR ([C2671499](https://jlcpcb.com/partdetail/C2671499)) has the same package and pinout if it runs out.
 
 JLCPCB lists C552486 as "SC-70", but the Nexperia datasheet behind the listing is the SOT23 PESD2CANFD24V-T (pins 1 and 2 cathodes, pin 3 common), which matches the footprint.
 

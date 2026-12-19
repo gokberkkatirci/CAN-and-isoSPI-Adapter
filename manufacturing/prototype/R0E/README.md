@@ -1,10 +1,10 @@
 # Nano R4 adapter R0E manufacturing files (JLCPCB)
 
-**Status: lab prototype, ready to order.** On 2026-11-30 the BOM was updated so that JLCPCB can assemble every part on the board, through-hole parts included. Every part was in stock for an order of 10 boards ([stock check](../../../docs/components.md#stock-check-2026-11-30-nano-r0e-10-boards)). The copper, Gerbers and drill files are unchanged. Only the Arduino Nano R4 is bought separately.
+**Status: lab prototype, ready to order.** On 2026-11-30 the BOM was updated so that JLCPCB can assemble every part on the board, through-hole parts included. On 2026-12-02 a quick-start guide was added to the back silkscreen. Every part was in stock for an order of 10 boards on 2026-12-02 ([stock check](../../../docs/components.md#stock-check-2026-11-30-nano-r0e-10-boards)). Only the Arduino Nano R4 is bought separately.
 
 | File | Contents |
 |---|---|
-| [Gerber and drill ZIP](CAN_isoSPI_adapter_R0E_prototype_gerbers.zip) | Four copper layers, top paste and silkscreen, both masks, rounded outline, separate plated and non-plated drill files |
+| [Gerber and drill ZIP](CAN_isoSPI_adapter_R0E_prototype_gerbers.zip) | Four copper layers, top paste, top and bottom silkscreen, both masks, rounded outline, separate plated and non-plated drill files |
 | [Assembly BOM](bom-jlcpcb.csv) | JLCPCB part numbers and grouped designators; 20 lines, 14 SMT and 6 through-hole |
 | [Placement file](cpl-jlcpcb.csv) | Top-side footprint origins in mm from the bottom-left auxiliary origin, with KiCad rotations; 41 parts (35 SMT, 6 through-hole) |
 | [Engineering BOM](bom-engineering.csv) | Every fitted part, marked SMT or THT, and the separately installed Nano |
@@ -27,6 +27,14 @@ The BOM and placement files are generated from the PCB by [export_jlcpcb.py](../
 6. **Mount H3 with nylon M3 hardware only**: it is 6.7 mm from the AUX terminal ([R0D notes](../../../docs/r0d.md)).
 
 The six test pads are bare copper with no paste or assembly entry.
+
+## Back-side guide 2026-12-02
+
+The back silkscreen now carries a quick-start guide and pin labels beside the CAN and isoSPI terminals, so the board can be used without this documentation. The text is written by [add_back_guide.py](../../../hardware/kicad/tools/add_back_guide.py); all of it is at least 1.0 mm high with a 0.15 mm stroke. The top-side "H3: NYLON M3 ONLY" note went from a 0.12 mm to a 0.15 mm stroke so it prints reliably.
+
+Only the silkscreen changed. Copper, masks, paste, outline and both drill files regenerate identically to the previous ZIP; the ZIP gained `B_Silkscreen.gbo`. BOM and placement files are unchanged.
+
+![Back of the R0E board](../../../docs/images/board-r0e-bottom.png)
 
 ## BOM update 2026-11-30
 

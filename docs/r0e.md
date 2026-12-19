@@ -27,6 +27,12 @@ KiCad 10.0.8 reports zero ERC findings and zero DRC, unconnected-item and schema
 
 For a 10-board order, J1–J5 changed to parts JLCPCB stocks: Kinghelm KH-2.54FH-1X15P-H8.5 sockets (J1, J2), a Kefa KF128-5.08-3P-AA CAN terminal (J3) and the same Phoenix 1715721 under listing C5183929 (J4, J5). Only the MPN and JLCPCB fields changed. ERC, DRC and parity are still clean, and the copper, mask, paste, outline and drill outputs regenerate identically, so the Gerber ZIP is unchanged. The order files now include the through-hole parts for JLCPCB assembly. Details are in [components](components.md#nano-r0e-bom-update-2026-11-30).
 
+## Back-side guide 2026-12-02
+
+A quick-start guide and terminal pin labels were added to the back silkscreen (board-only text, no part or net change). ERC, DRC and parity remain clean. See the [manufacturing notes](../manufacturing/prototype/R0E/README.md#back-side-guide-2026-12-02).
+
+![R0E back render](images/board-r0e-bottom.png)
+
 ## Still open
 
 - **CAN supply headroom.** The MXPP6-3K6110 is 1:1.1 where the 760390014 was 1:1.3. The TPS7A16 runs near dropout, and the ISO1042 bus side gets an estimated 4.7–4.9 V at full dominant load (minimum 4.5 V). Measure CAN 5V at TP3 against TP4 with the bus dominant at the lowest USB voltage you expect. The fallback is the 1:1.3 MXPP6-3K6130 once its pinout is confirmed.
