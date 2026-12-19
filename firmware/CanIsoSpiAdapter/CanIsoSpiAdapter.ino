@@ -33,6 +33,54 @@ uint32_t canRate = 0;
 int lastCanError = 0;
 bool powerFault = false;
 
+
+// Nano R4 RGB LED is common-anode (active LOW); none uses adapter pins.
+enum class LedColor { Off, Red, Green, Blue, Cyan, Magenta, White };
+LedColor activityColor = LedColor::Off;
+uint32_t activityStarted = 0;
+uint32_t activityDuration = 0;
+uint32_t ledTestStarted = 0;
+bool ledTestActive = true;
+bool usbSessionOpen = false;
+bool usbReceiveFlushed = false;
+
+void setRgb(LedColor color) {
+  digitalWrite(LEDR, (color == LedColor::Red || color == LedColor::Magenta ||
+                     color == LedColor::White) ? LOW : HIGH);
+  digitalWrite(LEDG, (color == LedColor::Green || color == LedColor::Cyan ||
+                     color == LedColor::White) ? LOW : HIGH);
+  digitalWrite(LEDB, (color == LedColor::Blue || color == LedColor::Cyan ||
+                     color == LedColor::Magenta || color == LedColor::White) ? LOW : HIGH);
+}
+
+void indicate(LedColor color, uint32_t duration = 180) {
+  // Keep errors visible even if the host immediately sends another command.
+  if (activityColor == LedColor::Red &&
+      millis() - activityStarted < activityDuration && color != LedColor::Red) return;
+  activityColor = color;
+  activityStarted = millis();
+  activityDuration = duration;
+}
+
+void serviceLeds() {
+  const uint32_t now = millis();
+  digitalWrite(LED_BUILTIN, now % 1000 < 80 ? HIGH : LOW);
+  if (powerFault) {
+    setRgb(now % 400 < 200 ? LedColor::Red : LedColor::Off);
+  } else if (activityDuration && now - activityStarted < activityDuration) {
+    setRgb(activityColor);
+  } else if (ledTestActive && now - ledTestStarted < 1800) {
+    const LedColor colors[] = {LedColor::Red, LedColor::Green, LedColor::Blue,
+                              LedColor::Cyan, LedColor::Magenta, LedColor::White};
+    setRgb(colors[(now - ledTestStarted) / 300]);
+  } else {
+    ledTestActive = false;
+    setRgb(canRate ? LedColor::Green :
+           (usbSessionOpen ? LedColor::Blue :
+            (now % 2000 < 100 ? LedColor::Blue : LedColor::Off)));
+  }
+}
+
 void reply(const char *format, ...) {
   va_list args;
   va_start(args, format);
@@ -41,6 +89,7 @@ void reply(const char *format, ...) {
   if (length < 0 || static_cast<size_t>(length) >= sizeof(response)) {
     strcpy(response, "ERR reply-size\n");
   }
+  if (strncmp(response, "ERR", 3) == 0) indicate(LedColor::Red, 1000);
   responseSize = strlen(response);
   responseSent = 0;
 }
@@ -108,6 +157,7 @@ void serviceCanFaults() {
   int error = 0;
   if (CAN.isError(error)) {
     lastCanError = error;
+    indicate(LedColor::Red, 1000);
     CAN.clearError();
     if (error & CAN_EVENT_ERR_BUS_OFF) stopCan();
   }
@@ -157,7 +207,10 @@ void sendCan(const char *format, const char *identifier, const char *payload) {
   }
   const int result = CAN.write(CanMsg(extended ? CanExtendedId(id) : CanStandardId(id),
                                       static_cast<uint8_t>(length), data));
-  if (result == 1) reply("OK QUEUED\n");
+  if (result == 1) {
+    indicate(LedColor::White);
+    reply("OK QUEUED\n");
+  }
   else reply("ERR can-write %d\n", result);
 }
 
@@ -171,6 +224,7 @@ void receiveCan() {
     return;
   }
   const CanMsg frame = CAN.read();
+  indicate(LedColor::White);
   char hex[17];
   toHex(frame.data, frame.data_length, hex);
   const bool extended = frame.isExtendedId();
@@ -195,6 +249,8 @@ void isoTransfer(const char *port, const char *rateText, const char *wakeText,
     return;
   }
 
+  indicate(isMain ? LedColor::Cyan : LedColor::Magenta);
+  serviceLeds(); // Show activity before the synchronous SPI transfer.
   const uint8_t cs = isMain ? MainCs : AuxCs;
   SPI.beginTransaction(SPISettings(rate, MSBFIRST, SPI_MODE0));
   for (uint32_t i = 0; i < wakes; ++i) {
@@ -235,7 +291,13 @@ void runCommand(char *line) {
   if (!count) return;
 
   if (count == 1 && matches(token[0], "PING")) {
+    indicate(LedColor::White);
     reply("OK CAN-ISOSPI 1\n");
+  } else if (count == 2 && matches(token[0], "LED") && matches(token[1], "TEST")) {
+    ledTestStarted = millis();
+    ledTestActive = true;
+    activityDuration = 0;
+    reply("OK LED TEST\n");
   } else if (count == 1 && matches(token[0], "STATUS")) {
     reply("OK STATUS CAN=%lu FAULT=%d ERROR=%d MAIN_WAKE=%d AUX_WAKE=%d MAIN_INTR=%d AUX_INTR=%d\n",
           static_cast<unsigned long>(canRate), powerFault, lastCanError,
@@ -258,13 +320,21 @@ void runCommand(char *line) {
 }
 
 void serialService() {
-  if (!Serial) {
+  usbSessionOpen = static_cast<bool>(Serial);
+  if (!usbSessionOpen) {
     stopCan();
-    tud_cdc_read_flush(); // Discard bytes queued for the previous USB session.
+    // Before enumeration ep_out is unset; flushing it can disturb USB startup.
+    // Flush once per closed session, and only after configuration is complete.
+    if (tud_ready() && !usbReceiveFlushed) {
+      tud_cdc_read_flush();
+      usbReceiveFlushed = true;
+    }
     requestSize = responseSize = responseSent = 0;
     discardLine = false;
     return;
   }
+
+  usbReceiveFlushed = false;
 
   // The Renesas core's USB write waits for space. Only submit bytes that fit.
   if (responseSent < responseSize) {
@@ -303,6 +373,14 @@ void serialService() {
 } // namespace
 
 void setup() {
+  pinMode(LED_BUILTIN, OUTPUT);
+  // Enable each active-low RGB output in its OFF state to avoid flashes.
+  for (const uint8_t pin : {LEDR, LEDG, LEDB}) {
+    R_IOPORT_PinCfg(nullptr, g_pin_cfg[pin].pin,
+                   IOPORT_CFG_PORT_DIRECTION_OUTPUT | IOPORT_CFG_PORT_OUTPUT_HIGH);
+  }
+  ledTestStarted = millis();
+  serviceLeds();
   pinMode(CanEnable, OUTPUT);
   digitalWrite(CanEnable, LOW);
   pinMode(CanFault, INPUT);
@@ -323,4 +401,5 @@ void setup() {
 void loop() {
   serviceCanFaults();
   serialService();
+  serviceLeds();
 }
