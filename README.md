@@ -2,9 +2,9 @@
 
 Two USB adapters for battery-management bench work. Both connect a host PC to isolated Classical CAN and isoSPI, with socketed controller modules and switchable CAN termination.
 
-| | [Nano R4 · V2](#nano-r4-adapter-v2) | [Teensy 4.1 · T41-R0C](#teensy-41-adapter-t41-r0c) |
+| | [Nano R4 · V2](#nano-r4-adapter-v2) | [Teensy 4.1 · T41-R0D](#teensy-41-adapter-t41-r0d) |
 |---|:---:|:---:|
-| Top view | <a href="docs/images/board-v2-top.png"><img src="docs/images/board-v2-top.png" alt="Nano R4 V2 top render with one CAN terminal and two isoSPI terminals" width="285"></a> | <a href="docs/images/board-t41-r0c-top.png"><img src="docs/images/board-t41-r0c-top.png" alt="Teensy 4.1 T41-R0C top render with six DSUB-9 CAN connectors and six isoSPI terminals" width="450"></a> |
+| Top view | <a href="docs/images/board-v2-top.png"><img src="docs/images/board-v2-top.png" alt="Nano R4 V2 top render with one CAN terminal and two isoSPI terminals" width="285"></a> | <a href="docs/images/board-t41-r0d-top.png"><img src="docs/images/board-t41-r0d-top.png" alt="Teensy 4.1 T41-R0D top render with six DSUB-9 CAN connectors and six isoSPI terminals" width="450"></a> |
 | Controller | Arduino Nano R4 (socketed) | Teensy 4.1 (socketed) |
 | USB | Nano's own USB-C | Carrier USB-C for power and data |
 | CAN ports | 1, screw terminal | 6, vertical DSUB-9 female (CiA 303-1 pinout) |
@@ -12,13 +12,13 @@ Two USB adapters for battery-management bench work. Both connect a host PC to is
 | CAN termination | 120 Ω slide switch | 120 Ω slide switch on every port |
 | isoSPI ports | 2 (MAIN, AUX) | 6 |
 | Board | 82 × 64 mm, 4 layers | 216 × 120 mm, 6 layers |
-| Prototype files | [Nano Gerbers, BOM and CPL](manufacturing/prototype/V2/) | [Teensy Gerbers, BOM and CPL](manufacturing/prototype/T41-R0C/) |
+| Prototype files | [Nano Gerbers, BOM and CPL](manufacturing/prototype/V2/) | [Teensy Gerbers, BOM and CPL](manufacturing/prototype/T41-R0D/) |
 
 > **Prototype status.** Both boards pass their recorded KiCad ERC, DRC and schematic-parity checks. Every JLCPCB part on both BOMs was in stock on 2026-11-24. On 2026-11-30 the Nano BOM was updated for a 10-board order: JLCPCB now assembles every part, through-hole included. Hardware bring-up and insulation qualification are pending. The 1,000 V DC pack and 3 m isoSPI cable targets remain unqualified. The manufacturing files are for prototype review. See the [bench verification plan](tests/verification-plan.md).
 
 ## Nano R4 adapter (V2)
 
-> **V2 fixes the isoSPI transformer wiring of R0E (2026-12-21).** The HM1238NLTP centre taps are pins 1 and 6; R0E drove them instead of the winding ends, so its isoSPI pulses are too weak for a slave to answer. Order V2. R0E boards work on isoSPI after a two-bridge rework per transformer ([V2 notes](docs/v2.md)). The Teensy T41-R0C has the same fault.
+> **V2 fixes the isoSPI transformer wiring of R0E (2026-12-21).** The HM1238NLTP centre taps are pins 1 and 6; R0E drove them instead of the winding ends, so its isoSPI pulses are too weak for a slave to answer. Order V2. R0E boards work on isoSPI after a two-bridge rework per transformer ([V2 notes](docs/v2.md)). The Teensy T41-R0C had the same fault; [T41-R0D](docs/t41-r0d.md) fixes it.
 
 | Interface | Hardware |
 |---|---|
@@ -46,13 +46,13 @@ R0E replaces three parts that JLCPCB no longer stocked: the isoSPI transformers 
 - [Nano R4 firmware](firmware/README.md#nano-r4-adapter)
 - [V2 fabrication files](manufacturing/prototype/V2/README.md) and [checks](tests/V2/); [R0E fabrication files](manufacturing/prototype/R0E/README.md) (needs rework)
 
-## Teensy 4.1 adapter (T41-R0C)
+## Teensy 4.1 adapter (T41-R0D)
 
 Six isolated CAN ports on DSUB-9 connectors along one long edge and six isoSPI terminals along the opposite long edge. **Channel N** is one column: CAN N sits directly opposite isoSPI N, numbered 1–6 from left to right, and the same number is used on the silkscreen, in the schematic, in reference designators and in the firmware. Each adapter reports a unique ID and an optional stored label, so several can share one host. A single USB-C connector supplies power and USB data; the data lines reach the Teensy through two pogo pins that touch its USB device pads. **Keep the Teensy's VIN–VUSB pads joined** and never plug its own micro-USB.
 
-> **Before powered bring-up:** Resolve the six direct ADBMS6822 INTR connections to the Teensy’s 3.3 V inputs.
+> **Do not use R0A–R0C files.** They connect the six ADBMS6822 INTR outputs, which can reach 5 V, straight to the Teensy’s 3.3 V inputs. R0D leaves INTR open ([T41-R0D notes](docs/t41-r0d.md#intr-lines)).
 
-R0C replaces the same three out-of-stock parts as the Nano R0E ([T41-R0C notes](docs/t41-r0c.md)). R0B fixed the USB path of R0A: the Teensy VUSB pin is powered again, the D+/D− lines lost their 90 mm test-pad stubs, and VBUS runs on a 1 mm outer-layer track ([T41-R0B notes](docs/t41-r0b.md)).
+R0D corrects the isoSPI transformer pins on all six ports, as V2 did for the Nano, and redraws the traces with 45° bends ([T41-R0D notes](docs/t41-r0d.md)). R0C replaced the same three out-of-stock parts as the Nano R0E ([T41-R0C notes](docs/t41-r0c.md)). R0B fixed the USB path of R0A: the Teensy VUSB pin is powered again, the D+/D− lines lost their 90 mm test-pad stubs, and VBUS runs on a 1 mm outer-layer track ([T41-R0B notes](docs/t41-r0b.md)).
 
 | Interface | Hardware |
 |---|---|
@@ -68,7 +68,7 @@ R0C replaces the same three out-of-stock parts as the Nano R0E ([T41-R0C notes](
 - [Hardware notes and pin map](hardware/teensy41/README.md)
 - [KiCad project](hardware/teensy41/CAN6_isoSPI6_T41.kicad_pro), generated from [design.py](hardware/teensy41/tools/design.py)
 - [Teensy firmware](firmware/README.md#teensy-41-adapter)
-- [R0C fabrication files for JLCPCB](manufacturing/prototype/T41-R0C/README.md) and [checks](tests/T41-R0C/)
+- [R0D fabrication files for JLCPCB](manufacturing/prototype/T41-R0D/README.md) and [checks](tests/T41-R0D/)
 
 ## Shared documentation
 
@@ -80,6 +80,6 @@ R0C replaces the same three out-of-stock parts as the Nano R0E ([T41-R0C notes](
 
 The PCB rules require **8 mm copper clearance** around each floating isoSPI cable domain. The **1 kV DC** transformer working rating applies to the HM1238NLTP, which provides basic insulation. Protective insulation still needs to be established for the complete system, including PCB creepage, mounting, cables and enclosure. The CAN ports are intended for low-voltage CAN networks.
 
-On 2026-11-24 JLCPCB stocked every part. On 2026-11-30 the Nano BOM covered 10 boards, with ISO1042DWR (83) the scarcest part ([Nano stock check](docs/components.md#stock-check-2026-11-30-nano-r0e-10-boards)). The Teensy BOM still lists the isoSPI terminal as C480516, with 2 left; switch it to C5183929, the same Phoenix part, before ordering Teensy boards ([stock list](docs/components.md#stock-check-2026-11-24)). Recheck stock, placement rotations, through-hole assembly and socket fit before ordering. See the [design decisions](docs/decisions.md) and [manufacturing workflow](manufacturing/README.md).
+On 2026-11-24 JLCPCB stocked every part. On 2026-11-30 the Nano BOM covered 10 boards, with ISO1042DWR (83) the scarcest part ([Nano stock check](docs/components.md#stock-check-2026-11-30-nano-r0e-10-boards)). The Teensy T41-R0D uses the same isoSPI terminal as V2, KF128-5.08-2P-AA (C474952); its other parts were last checked on 2026-11-24 ([stock list](docs/components.md#stock-check-2026-11-24)). Recheck stock, placement rotations, through-hole assembly and socket fit before ordering. See the [design decisions](docs/decisions.md) and [manufacturing workflow](manufacturing/README.md).
 
 No license has been selected yet; see [publication notes](docs/publication.md).

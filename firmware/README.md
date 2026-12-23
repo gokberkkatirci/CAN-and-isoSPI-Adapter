@@ -90,7 +90,7 @@ Commands follow the Nano protocol with a channel number added. **Channel N is CA
 | `ID` | Returns the Teensy's factory-unique 64-bit ID and the stored label, for example `OK ID 1A2B3C4D5E6F7788 LABEL=rack-left`. |
 | `ID SET rack-left` | Stores a label of up to 22 letters, digits, `-` or `_` in EEPROM. |
 | `MAP` | Lists which controller and isoSPI port belong to channels 1–6. |
-| `STATUS` | Bit rate of each CAN port (0 when closed), latched supply fault, USB-C current advertisement read from CC (`DEFAULT`, `1.5A`, `3.0A`), CC voltage and the six isoSPI INTR levels. |
+| `STATUS` | Bit rate of each CAN port (0 when closed), latched supply fault, USB-C current advertisement read from CC (`DEFAULT`, `1.5A`, `3.0A`) and CC voltage. |
 | `CAN OPEN 3 500` | Powers CAN port 3, waits 25 ms, then starts it at 125, 250, 500 or 1000 kbit/s. With a default 500 mA USB source at most two CAN ports open at once; append `FORCE` to override. |
 | `CAN TX 3 S 123 AABB` | Queues a standard (`S`) or extended (`X`) data frame on port 3. Hex ID and data, up to eight bytes, `-` for none. |
 | `CAN RX 3` | Returns `OK RX 3 S 123 AABB` or `OK EMPTY`. |
@@ -101,4 +101,4 @@ The six TPS2553 fault outputs share one line, so a supply fault switches every o
 
 ### Verification status
 
-The sketch has passed only a host syntax check against stub headers; it has not been built with Teensyduino or run on hardware. See [firmware verification](../tests/T41-R0C/firmware.md).
+The sketch has passed only a host syntax check against stub headers; it has not been built with Teensyduino or run on hardware. See [firmware verification](../tests/T41-R0D/firmware.md).

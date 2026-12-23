@@ -1,6 +1,6 @@
 # Component selection and sourcing
 
-This page covers the current revisions: the **Nano R4 adapter R0E** and the **Teensy 4.1 adapter T41-R0C**. Every JLCPCB part on both BOMs was checked on its JLCPCB part page on **2026-11-24**. The quantities are availability snapshots, not reservations. Recheck stock when you order. Technical ratings come from the manufacturer datasheets, not from marketplace descriptions. The Nano R0E BOM was rechecked for a 10-board order on **2026-11-30**.
+This page covers the current revisions: the **Nano R4 adapter R0E** and the **Teensy 4.1 adapter T41-R0D** (same parts as T41-R0C except the isoSPI terminals). Every JLCPCB part on both BOMs was checked on its JLCPCB part page on **2026-11-24**. The quantities are availability snapshots, not reservations. Recheck stock when you order. Technical ratings come from the manufacturer datasheets, not from marketplace descriptions. The Nano R0E BOM was rechecked for a 10-board order on **2026-11-30**.
 
 ## Nano V2 stock check 2026-12-23
 
@@ -64,7 +64,7 @@ ISO1042DWR was the part to watch on 2026-11-30: it fell from 206 to 83 in six da
 
 JLCPCB lists C552486 as "SC-70", but the Nexperia datasheet behind the listing is the SOT23 PESD2CANFD24V-T (pins 1 and 2 cathodes, pin 3 common), which matches the footprint.
 
-The Teensy T41-R0C BOM still uses C480516 for its six isoSPI terminals, with only 2 left. The other listing of the same part, C5183929, had only 3 on 2026-12-23. Switch it to KF128-5.08-2P-AA (C474952), as on V2, before ordering Teensy boards.
+The Teensy T41-R0D uses KF128-5.08-2P-AA (C474952) for its six isoSPI terminals, as V2 does (62,276 in stock on 2026-12-23). T41-R0C listed the Phoenix 1715721 as C480516, with only 2 left. The holes and placement are the same. The voltage-rating note for V2 above applies here too.
 
 ## Stock check 2026-11-24
 
@@ -74,7 +74,7 @@ All 41 JLCPCB parts are in stock. Quantities are per board. "Boards covered" is 
 |---|---|---|---:|---:|---:|---|
 | 120 Ω termination switch (THT) | EG1218 | [C273394](https://jlcpcb.com/partdetail/C273394) | 1 | 6 | 139 | 139 / 23 |
 | Isolated CAN transceiver | ISO1042DWR | [C1848126](https://jlcpcb.com/partdetail/C1848126) | 1 | 6 | 206 | 206 / 34 |
-| isoSPI terminal, 2-pole (THT) | 1715721 | [C480516](https://jlcpcb.com/partdetail/C480516) | 2 | 6 | 485 | 242 / 80 |
+| isoSPI terminal, 2-pole (THT; replaced in T41-R0D) | 1715721 | [C480516](https://jlcpcb.com/partdetail/C480516) | 2 | 6 | 485 | 242 / 80 |
 | DSUB-9 female, vertical (THT) | DS1034-09FBN044 | [C19268322](https://jlcpcb.com/partdetail/C19268322) | — | 6 | 572 | — / 95 |
 | **isoSPI transformer (new)** | HM1238NLTP-CND | [C49230397](https://jlcpcb.com/partdetail/C49230397) | 2 | 6 | 749 | 374 / 124 |
 | Push-pull driver | SN6505BDBVR | [C74518](https://jlcpcb.com/partdetail/C74518) | 1 | 6 | 1,723 | 1,723 / 287 |
@@ -142,7 +142,7 @@ These match the SM91801AL-E ratings that the design was built around. It is a si
 
 No JLCPCB-stocked isoSPI transformer with a 1 kV working rating had thousands in stock on 2026-11-24. A Sumida isoSPI transformer with several thousand in stock has no working-voltage rating in its datasheet. The Pulse HM2101NL/HM2103NL and Bourns SM91502AL state *functional* insulation only. None of these meet the requirement, so HM1238NLTP is the best stocked choice. Its 749 parts cover 124 Teensy boards or 374 Nano boards.
 
-**Pinout (corrected 2026-12-21):** the centre taps are **pins 1 and 6**; the chip-side winding is 2–3 and the cable-side winding is 5–4. R0E and T41-R0C wrongly drove pins 1 and 6 and left 2 and 5 open; V2 uses 2/3 and 5/4 and leaves the centre taps unconnected ([V2 notes](v2.md)). The datasheet drawing has no pin-1 mark, but the 3.81/2.54 mm lead pitch lets the part fit only one way round. An isoSPI pair is differential and its polarity does not matter at the cable side. Still, check the part outline in JLCPCB's placement preview.
+**Pinout (corrected 2026-12-21):** the centre taps are **pins 1 and 6**; the chip-side winding is 2–3 and the cable-side winding is 5–4. R0E and T41-R0C wrongly drove pins 1 and 6 and left 2 and 5 open; V2 and T41-R0D use 2/3 and 5/4 and leave the centre taps unconnected ([V2](v2.md) and [T41-R0D](t41-r0d.md) notes). The datasheet drawing has no pin-1 mark, but the 3.81/2.54 mm lead pitch lets the part fit only one way round. An isoSPI pair is differential and its polarity does not matter at the cable side. Still, check the part outline in JLCPCB's placement preview.
 
 ### CAN supply transformer: Maxinmicro MXPP6-3K6110
 

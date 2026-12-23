@@ -1,6 +1,6 @@
 # Decisions and unresolved release conditions
 
-Updated 2026-11-24. The planning decisions below precede the [R0A prototype implementation](r0a.md); [R0E](r0e.md) is the current Nano R4 revision and [T41-R0C](t41-r0c.md) the current Teensy revision. The Teensy 4.1 adapter decisions are listed at the end.
+Updated 2026-11-24. The planning decisions below precede the [R0A prototype implementation](r0a.md); [R0E](r0e.md) is the current Nano R4 revision and [T41-R0D](t41-r0d.md) the current Teensy revision. The Teensy 4.1 adapter decisions are listed at the end.
 
 ## Recorded decisions
 
@@ -52,7 +52,7 @@ Complete DRC, layer-by-layer barrier inspection, enclosure/metal clearance revie
 
 ## Design review 2026-11-19
 
-Fixed in Teensy [T41-R0B](t41-r0b.md): VUSB supply (pads kept joined), USB D+/D− stubs, VBUS track width. Fixed in Nano [R0D](r0d.md): nylon hardware marked at H3. The ADBMS6822 straps, supply ranges and INTR/WAKE levels were checked against the ADBMS6821/ADBMS6822 datasheet (Rev. B) and are correct on both boards.
+Fixed in Teensy [T41-R0B](t41-r0b.md): VUSB supply (pads kept joined), USB D+/D− stubs, VBUS track width. Fixed in Nano [R0D](r0d.md): nylon hardware marked at H3. The ADBMS6822 straps, supply ranges and INTR/WAKE levels were checked against the ADBMS6821/ADBMS6822 datasheet (Rev. B). Corrected 2026-12-23: INTR can reach 5 V, which suits the 5 V Nano R4 but not the Teensy 4.1 (3.3 V), so [T41-R0D](t41-r0d.md#intr-lines) leaves it open.
 
 | Open item | Disposition |
 |---|---|
@@ -72,7 +72,7 @@ JLCPCB no longer stocked three parts, so they were replaced with stocked parts o
 | SM91801AL-E → HM1238NLTP | Same 1,000 V DC working rating and basic insulation. Smaller land pattern. Isolation copper rules unchanged, DRC clean |
 | 760390014 → MXPP6-3K6110 | Same pinout and land pattern. 1:1.1 instead of 1:1.3, so the CAN LDO runs near dropout. Measure ISO1042 VCC2 while the bus is dominant. MXPP6-3K6130 (1:1.3) is the fallback once its pinout is confirmed |
 | TLV76750DGNR → TPS7A1650QDGNRQ1 | Same package and copper. Pin 2 and pin 6 have no internal connection on this part. Rated 100 mA against a 75 mA load |
-| HM1238NLTP pin 1 | The drawing has no pin-1 mark; the part fits only one way round. **Pins 1 and 6 are the centre taps**: R0E/T41-R0C wired them as winding ends, which V2 corrects ([V2 notes](v2.md)) |
+| HM1238NLTP pin 1 | The drawing has no pin-1 mark; the part fits only one way round. **Pins 1 and 6 are the centre taps**: R0E/T41-R0C wired them as winding ends, which V2 and T41-R0D correct ([V2](v2.md) and [T41-R0D](t41-r0d.md) notes) |
 | EG1218 and ISO1042DWR stock | 139 and 206. ISO1042BDWR (C2671499) is a drop-in second source |
 
 ## Stock review 2026-11-30 (Nano R0E, 10 boards)
@@ -83,4 +83,4 @@ JLCPCB no longer stocked three parts, so they were replaced with stocked parts o
 | J3 Phoenix 1715734 (3 left) → Kefa KF128-5.08-3P-AA | Same pitch and holes; body 0.9 mm deeper, still on the board. Low-voltage CAN only |
 | J1/J2 SSW-115-01-G-S (no JLCPCB code) → KH-2.54FH-1X15P-H8.5 | Standard 1 × 15, 2.54 mm, 8.5 mm socket; fits the Nano R4 with headers |
 | Through-hole assembly | All THT parts now in the JLCPCB BOM and CPL. Needs Standard PCBA; check THT orientation in the preview |
-| Teensy T41-R0C | Still lists C480516 for six terminals. Switch it to C5183929 before ordering Teensy boards |
+| Teensy T41-R0C | Listed C480516 for six terminals. T41-R0D uses KF128-5.08-2P-AA (C474952), as on V2 |

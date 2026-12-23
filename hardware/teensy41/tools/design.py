@@ -11,8 +11,8 @@ counter-clockwise in degrees.
 
 PROJECT = "CAN6_isoSPI6_T41"
 TITLE = "Six CAN and six isoSPI adapter - Teensy 4.1"
-REV = "R0C"
-DATE = "2026-11-24"
+REV = "R0D"
+DATE = "2026-12-23"
 
 BOARD_W = 216.0
 BOARD_H = 120.0
@@ -74,7 +74,8 @@ PARTS = {
     "XTAL40": ("40MHz", "X322540MPB4SI", "YXC", "C9010", "Crystal", "Crystal_SMD_3225-4Pin_3.2x2.5mm", "SMT"),
     "ADBMS":  ("ADBMS6822WCCSZ-RL", "ADBMS6822WCCSZ-RL", "Analog Devices", "C19190031", LOC, "ADBMS6822_05-08-7057", "SMT"),
     "HM1238": ("HM1238NLTP", "HM1238NLTP-CND", "CND-tek", "C49230397", LOC, "HM1238NLTP", "SMT"),
-    "MKDS2":  ("isoSPI terminal", "1715721", "Phoenix Contact", "C480516", "TerminalBlock_Phoenix",
+    # Kefa part on the Phoenix MKDS land pattern (same pitch and holes), as on the Nano V2
+    "TERM2P": ("isoSPI terminal", "KF128-5.08-2P-AA", "Cixi Kefa", "C474952", "TerminalBlock_Phoenix",
                "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal", "THT"),
     "SOCK24": ("Teensy socket 1x24", "HC-PM254-8.5H-1x24PZ", "Hong Cheng", "C41376163", "Connector_PinSocket_2.54mm",
                "PinSocket_1x24_P2.54mm_Vertical", "THT"),
@@ -154,9 +155,10 @@ SYMBOLS = {
                              ("30", "VDDS2", PI), ("31", "INTR2", P), ("32", "WAKE2", P), ("17", "GND2", PI), ("18", "IM2", P),
                              ("19", "IP2", P), ("20", "VDD2", PI), ("21", "VP2", PI), ("22", "PHAPOL2", P), ("23", "RTO2", P),
                              ("24", "XCVRMD2", P)]),
+    # Centre taps are pins 1 and 6; the winding ends are 2-3 (chip) and 5-4 (cable).
     "HM1238NLTP": dict(kind="box", ref="T", w=25.4,
-                       left=[("1", "PRI+", P), ("2", "PRI_CT", P), ("3", "PRI-", P)],
-                       right=[("6", "SEC+", P), ("5", "SEC_CT", P), ("4", "SEC-", P)]),
+                       left=[("1", "PRI_CT", P), ("2", "PRI+", P), ("3", "PRI-", P)],
+                       right=[("6", "SEC_CT", P), ("5", "SEC+", P), ("4", "SEC-", P)]),
     "TERM2": dict(kind="box", ref="J", w=10.16, left=[("2", "+", P), ("1", "-", P)], right=[]),
 }
 
@@ -239,11 +241,12 @@ for i, (x, y) in enumerate([(4.5, 4.5), (211.5, 4.5), (4.5, 115.5), (211.5, 115.
     add("H%d" % (i + 1), "hole", "HOLE", {}, (x, y, 0), G)
 
 G = "Teensy 4.1"
-row_a = ["GND", "CAN2_RX", "CAN2_TX", "ISO_INT1", "ISO_INT2", "ISO_INT3", "ISO_CS6", "ISO_CS5", "ISO_CS4", "ISO_CS3",
+# D2-D4 and D14-D16 are open: they carried the ADBMS6822 INTR outputs up to R0C.
+row_a = ["GND", "CAN2_RX", "CAN2_TX", NC, NC, NC, "ISO_CS6", "ISO_CS5", "ISO_CS4", "ISO_CS3",
          "ISO_CS2", "ISO_CS1", "ISO_MOSI", "ISO_MISO", "+3V3", "CAN6_EN", "CAN_PWR_FAULT", "MCP_MOSI", "MCP_SCK",
          "LED_OK", "LED_ERR", "CAN3_RX", "CAN3_TX", "T_SPARE32"]
 row_b = ["T_VIN", "GND", "+3V3", "CAN1_RX", "CAN1_TX", "CAN5_EN", "CAN4_EN", "CAN3_EN", "CAN2_EN", "CAN1_EN",
-         "ISO_INT6", "ISO_INT5", "ISO_INT4", "ISO_SCK", "GND", "CC2_SENSE", "CC1_SENSE", "MCP_MISO", "MCP_CS4",
+         NC, NC, NC, "ISO_SCK", "GND", "CC2_SENSE", "CC1_SENSE", "MCP_MISO", "MCP_CS4",
          "MCP_CS5", "MCP_CS6", "MCP_INT4", "MCP_INT5", "MCP_INT6"]
 add("J2", "T41_ROW_A", "SOCK24", {str(i + 1): n for i, n in enumerate(row_a)}, (TEENSY_X1, TEENSY_ROW_A_Y, 90), G,
     value="Teensy 4.1 row GND-0-32")
@@ -321,13 +324,15 @@ for k in range(1, 4):
     x = ADBMS_X[k - 1]
     G = "isoSPI %d-%d" % (2 * k - 1, 2 * k)
     pa, pb = 2 * k, 2 * k - 1       # channel 1 -> right port, channel 2 -> left port
+    # INTR (7, 31) swings up to VDD = 5 V, too high for the Teensy, and only works in the
+    # LPCM timeout monitor mode, which these straps do not select: leave it open.
     add("U%d" % (b + 1), "ADBMS6822", "ADBMS",
         {"1": "+3V3", "2": "ISO_MOSI", "3": "ISO_MISO", "4": "ISO_SCK", "5": "ISO_CS%d" % pa, "6": "+3V3",
-         "7": "ISO_INT%d" % pa, "8": NC, "9": "GND", "10": "ISO%d_IM" % pa, "11": "ISO%d_IP" % pa, "12": "+5V",
+         "7": NC, "8": NC, "9": "GND", "10": "ISO%d_IM" % pa, "11": "ISO%d_IP" % pa, "12": "+5V",
          "13": "+5V", "14": "GND", "15": "GND", "16": "GND", "17": "GND", "18": "ISO%d_IM" % pb,
          "19": "ISO%d_IP" % pb, "20": "+5V", "21": "+5V", "22": "GND", "23": "GND", "24": "GND", "25": "+3V3",
          "26": "ISO_MOSI", "27": "ISO_MISO", "28": "ISO_SCK", "29": "ISO_CS%d" % pb, "30": "+3V3",
-         "31": "ISO_INT%d" % pb, "32": NC, "33": "GND"}, (x, ADBMS_Y, 90), G)
+         "31": NC, "32": NC, "33": "GND"}, (x, ADBMS_Y, 90), G)
     C("C%d" % (b + 1), "C100n", "+3V3", "GND", (x - 8.0, 33.0, 90), G)
     C("C%d" % (b + 2), "C100n", "+3V3", "GND", (x + 8.0, 33.0, 90), G)
     C("C%d" % (b + 3), "C1u", "+5V", "GND", (x - 8.0, 40.0, 90), G)
@@ -339,10 +344,10 @@ for k in range(1, 4):
     for j, p in enumerate((pb, pa)):
         xp = PORT_X[p - 1]
         add("T%d" % (b + 1 + j), "HM1238NLTP", "HM1238",
-            {"1": "ISO%d_IP" % p, "2": NC, "3": "ISO%d_IM" % p, "4": "ISO%dC_N" % p, "5": NC,
-             "6": "ISO%dC_P" % p}, (xp, ISO_T_Y, 90), G)
+            {"1": NC, "2": "ISO%d_IP" % p, "3": "ISO%d_IM" % p, "4": "ISO%dC_N" % p, "5": "ISO%dC_P" % p,
+             "6": NC}, (xp, ISO_T_Y, 90), G)
         R("R%d" % (b + 3 + j), "R100", "ISO%d_IP" % p, "ISO%d_IM" % p, (xp, 30.0, 0), G)
-        add("J%d" % (b + 1 + j), "TERM2", "MKDS2", {"1": "ISO%dC_N" % p, "2": "ISO%dC_P" % p},
+        add("J%d" % (b + 1 + j), "TERM2", "TERM2P", {"1": "ISO%dC_N" % p, "2": "ISO%dC_P" % p},
             (xp + 2.54, TERM_Y, 180), G, value="isoSPI %d" % p)
 
 flags.extend(["GND", "+5V", "VBUS"])

@@ -1,6 +1,6 @@
 # Teensy 4.1 adapter — User manual
 
-This manual covers assembly, firmware installation, and everyday use of the six-CAN / six-isoSPI Teensy 4.1 adapter board (CAN6_isoSPI6_T41 R0C).
+This manual covers assembly, firmware installation, and everyday use of the six-CAN / six-isoSPI Teensy 4.1 adapter board (CAN6_isoSPI6_T41 R0D).
 
 ## 1  Board overview
 
@@ -125,7 +125,7 @@ Open the port with DTR asserted. Send one ASCII command per line and wait for it
 | `ID` | `OK ID 1A2B3C4D5E6F7788 LABEL=my-adapter` | Report factory-unique 64-bit ID and stored label |
 | `ID SET my-adapter` | `OK ID …` | Store a label (up to 22 chars: A–Z, a–z, 0–9, `-`, `_`) in EEPROM |
 | `MAP` | `OK MAP CH1=FLEXCAN1,ISO1 …` | Show which controller drives each channel |
-| `STATUS` | `OK STATUS CAN=… FAULT=… USB=… CC=… ISO_INTR=…` | Full system status |
+| `STATUS` | `OK STATUS CAN=… FAULT=… USB=… CC=…` | Full system status |
 
 ### 5.2  CAN commands
 

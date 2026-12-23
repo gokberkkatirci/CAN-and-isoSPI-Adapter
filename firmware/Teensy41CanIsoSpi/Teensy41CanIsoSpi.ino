@@ -26,7 +26,8 @@ namespace {
 constexpr uint8_t CanEnablePin[6] = {17, 18, 19, 20, 21, 24};
 constexpr uint8_t CanPowerFault = 25;          // TPS2553 FAULT, wired-OR, active low
 constexpr uint8_t IsoCs[6] = {10, 9, 8, 7, 6, 5};
-constexpr uint8_t IsoInt[6] = {2, 3, 4, 14, 15, 16};
+// Pins 2-4 and 14-16 stay unused inputs. On R0A-R0C they are wired to the ADBMS6822 INTR
+// outputs, which can reach 5 V; R0D leaves them open.
 constexpr uint8_t McpCs[3] = {38, 37, 36};     // CAN4, CAN5, CAN6
 constexpr uint8_t McpInt[3] = {35, 34, 33};
 constexpr uint8_t McpMiso = 39;                // SPI1 alternate MISO
@@ -378,11 +379,8 @@ void status() {
            static_cast<unsigned long>(canRate[0]), static_cast<unsigned long>(canRate[1]),
            static_cast<unsigned long>(canRate[2]), static_cast<unsigned long>(canRate[3]),
            static_cast<unsigned long>(canRate[4]), static_cast<unsigned long>(canRate[5]));
-  char intr[7];
-  for (size_t i = 0; i < 6; ++i) intr[i] = digitalReadFast(IsoInt[i]) ? '1' : '0';
-  intr[6] = '\0';
-  reply("OK STATUS CAN=%s FAULT=%d USB=%s CC=%.2fV ISO_INTR=%s\n", rates, powerFault ? 1 : 0,
-        usbPowerName(p), static_cast<double>(volts), intr);
+  reply("OK STATUS CAN=%s FAULT=%d USB=%s CC=%.2fV\n", rates, powerFault ? 1 : 0,
+        usbPowerName(p), static_cast<double>(volts));
 }
 
 // ---- Board identity ----
@@ -527,7 +525,6 @@ void setup() {
     digitalWrite(pin, HIGH);
     pinMode(pin, OUTPUT);
   }
-  for (uint8_t pin : IsoInt) pinMode(pin, INPUT);
   pinMode(LedOk, OUTPUT);
   pinMode(LedErr, OUTPUT);
   setLeds();

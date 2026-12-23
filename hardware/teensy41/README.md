@@ -1,8 +1,8 @@
-# Teensy 4.1 adapter — six CAN, six isoSPI (R0C)
+# Teensy 4.1 adapter — six CAN, six isoSPI (R0D)
 
-Open [CAN6_isoSPI6_T41.kicad_pro](CAN6_isoSPI6_T41.kicad_pro) in **KiCad 10.0.6**. The schematic, PCB placement, zones, design rules and manufacturing CSVs are generated from [tools/design.py](tools/design.py) by [tools/generate_t41.py](tools/generate_t41.py). Edit `design.py` and regenerate rather than editing the schematic and board separately. The R0B USB rework was applied to the routed R0A board with [tools/rework_r0b.py](tools/rework_r0b.py) ([T41-R0B notes](../../docs/t41-r0b.md)). The R0C part swap for JLCPCB stock was applied to the R0B board with [tools/rework_r0c.py](tools/rework_r0c.py) ([T41-R0C notes](../../docs/t41-r0c.md)).
+Open [CAN6_isoSPI6_T41.kicad_pro](CAN6_isoSPI6_T41.kicad_pro) in **KiCad 10.0.6**. The schematic, PCB placement, zones, design rules and manufacturing CSVs are generated from [tools/design.py](tools/design.py) by [tools/generate_t41.py](tools/generate_t41.py). Edit `design.py` and regenerate rather than editing the schematic and board separately. The R0B USB rework was applied to the routed R0A board with [tools/rework_r0b.py](tools/rework_r0b.py) ([T41-R0B notes](../../docs/t41-r0b.md)). The R0C part swap for JLCPCB stock was applied to the R0B board with [tools/rework_r0c.py](tools/rework_r0c.py) ([T41-R0C notes](../../docs/t41-r0c.md)). The R0D transformer pin fix and trace clean-up were applied to the R0C board with [tools/rework_r0d.py](tools/rework_r0d.py), which uses [tools/route45.py](tools/route45.py) ([T41-R0D notes](../../docs/t41-r0d.md)).
 
-![KiCad top render](../../docs/images/board-t41-r0c-top.png)
+![KiCad top render](../../docs/images/board-t41-r0d-top.png)
 
 ## Board
 
@@ -67,7 +67,7 @@ Every fitted part has a model. Standard parts use the KiCad 10 library; the ADBM
 
 1. **Keep the VIN–VUSB pads joined** on the Teensy's underside (the factory state). The carrier feeds VIN from +5 V through D2 (Schottky), after F1 (2 A PTC), and the joined pads pass that supply on to VUSB, which powers the Teensy's USB PHY. R0A said to cut the pads; with them cut the Teensy will not enumerate.
 2. Use the carrier USB-C only. J4 and J5 are pogo pins that press on the Teensy's USB device D−/D+ pads, so the Teensy enumerates and is programmed through the carrier connector. **Never plug the Teensy's micro-USB** while it is on the carrier: the carrier would drive 5 V back into that host port through VUSB.
-3. Measure the D−/D+ pad positions on your Teensy against J4/J5 before assembly; see [open items](../../docs/decisions.md#teensy-41-adapter-decisions-r0a-2026-11-08). Check that the pogo pins stand upright after reflow, or fit them by hand as described in the [manufacturing notes](../../manufacturing/prototype/T41-R0C/README.md).
+3. Measure the D−/D+ pad positions on your Teensy against J4/J5 before assembly; see [open items](../../docs/decisions.md#teensy-41-adapter-decisions-r0a-2026-11-08). Check that the pogo pins stand upright after reflow, or fit them by hand as described in the [manufacturing notes](../../manufacturing/prototype/T41-R0D/README.md).
 
 ## CAN port wiring
 
@@ -90,7 +90,7 @@ This is the CiA 303-1 layout used by PEAK PCAN adapters, so standard CAN cables 
 | 31 / 30 | CAN3 TX / RX (FlexCAN3, FD capable) | 26 / 39 / 27 | SPI1 MOSI / MISO / SCK to MCP2518FD |
 | 11 / 12 / 13 | SPI MOSI / MISO / SCK to ADBMS6822 | 38, 37, 36 | CAN4, CAN5, CAN6 MCP2518FD chip select |
 | 10, 9, 8, 7, 6, 5 | isoSPI port 1–6 chip select | 35, 34, 33 | CAN4, CAN5, CAN6 MCP2518FD interrupt |
-| 2, 3, 4, 14, 15, 16 | isoSPI port 1–6 INTR | 40 / 41 | USB-C CC1 / CC2 sense through 1 kΩ |
+| 2, 3, 4, 14, 15, 16 | Not connected (ADBMS6822 INTR up to R0C) | 40 / 41 | USB-C CC1 / CC2 sense through 1 kΩ |
 | 28 / 29 | Green OK LED / red fault LED | 32 | Spare, test pad TP6 (D32) |
 
 Logic runs at 3.3 V from the Teensy's regulator. ADBMS6822 VDDS and MSTR use 3.3 V; VDD and VP use 5 V. ISO1042 VCC1 is 3.3 V and VCC2 is the port's isolated 5 V.
@@ -107,7 +107,8 @@ export JAVA=/path/to/java FREEROUTING_JAR=/path/to/freerouting.jar
 $PY hardware/teensy41/tools/generate_t41.py pcb      # schematic, project, rules, placement, ground and QFN fan-out
 $PY hardware/teensy41/tools/generate_t41.py route    # Freerouting 2.x through a Specctra round trip
 $PY hardware/teensy41/tools/generate_t41.py patch    # pours, zone fill, close leftovers, trim dangling copper
-$PY hardware/teensy41/tools/generate_t41.py fab manufacturing/prototype/T41-R0C
+$PY hardware/teensy41/tools/route45.py hardware/teensy41/CAN6_isoSPI6_T41.kicad_pcb   # 45 degree bends only
+$PY hardware/teensy41/tools/generate_t41.py fab manufacturing/prototype/T41-R0D
 ```
 
 How the generator gets a clean route:
@@ -116,4 +117,4 @@ How the generator gets a clean route:
 - For routing, each ground pad and its fan-out get a private net, and the two ground-plane layers are removed from the Specctra file. The router therefore only uses F.Cu, In2, In3 and B.Cu, and leaves the planes intact.
 - The isoSPI band and the CAN isolation gaps are temporary keepouts during routing; the final board checks them with the DRC rules instead.
 
-Routing is not deterministic, so a regenerated board needs a new DRC run and a new manufacturing package. The `pcb` stage overwrites the routed board. The committed board reports zero ERC, DRC, unconnected-item and schematic-parity findings at all severities in KiCad 10.0.8 ([reports](../../tests/T41-R0C/)).
+Routing is not deterministic, so a regenerated board needs a new DRC run and a new manufacturing package. The `pcb` stage overwrites the routed board. The committed board reports zero ERC, DRC, unconnected-item and schematic-parity findings at all severities in KiCad 10.0.8 ([reports](../../tests/T41-R0D/)).
