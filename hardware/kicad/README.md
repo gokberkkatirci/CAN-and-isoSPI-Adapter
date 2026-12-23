@@ -1,4 +1,6 @@
-# KiCad design (Nano R4 adapter)
+# KiCad design R0E (Nano R4 adapter)
+
+> **Superseded by [V2](../kicad-V2/README.md).** This folder stays as R0E was produced. Its HM1238NLTP transformer wiring is wrong ([V2 notes](../../docs/v2.md)).
 
 Open [CAN_isoSPI_adapter.kicad_pro](CAN_isoSPI_adapter.kicad_pro) in **KiCad 10.0.6** or newer. R0E uses a single schematic sheet with four circuit sections, a routed 82 × 64 mm PCB, and project-local symbols, footprints and 3D visualization models.
 

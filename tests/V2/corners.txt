@@ -1,0 +1,3 @@
+{'PCB_TRACK': 534, 'PCB_VIA': 104, 'PCB_ARC': 324}
+corners over 10 degrees: 0 bends, 1 junctions, 48 under a pad or via, 10 rounded junctions
+  turn 45 deg, 3 traces, F.Cu /CAN_ENABLE at 96.00,90.90

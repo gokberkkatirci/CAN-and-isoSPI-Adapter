@@ -1,6 +1,6 @@
 # Manufacturing workflow
 
-Prototype exports: [Nano R4 adapter R0E](prototype/R0E/README.md) and [Teensy 4.1 adapter T41-R0C](prototype/T41-R0C/README.md). Each contains the BOM, CPL, Gerber and drill data exported from the checked native source, with ordering steps. All parts were in stock at JLCPCB on 2026-11-24. Review stock, PCBA rotations, mechanical fit and the intended test scope before ordering.
+Prototype exports: [Nano R4 adapter V2](prototype/V2/README.md) (R0E [as produced](prototype/R0E/README.md), needs rework) and [Teensy 4.1 adapter T41-R0C](prototype/T41-R0C/README.md). Each contains the BOM, CPL, Gerber and drill data exported from the checked native source, with ordering steps. All parts were in stock at JLCPCB on 2026-11-24. Review stock, PCBA rotations, mechanical fit and the intended test scope before ordering.
 
 ## Release sequence
 

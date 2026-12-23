@@ -72,7 +72,7 @@ JLCPCB no longer stocked three parts, so they were replaced with stocked parts o
 | SM91801AL-E → HM1238NLTP | Same 1,000 V DC working rating and basic insulation. Smaller land pattern. Isolation copper rules unchanged, DRC clean |
 | 760390014 → MXPP6-3K6110 | Same pinout and land pattern. 1:1.1 instead of 1:1.3, so the CAN LDO runs near dropout. Measure ISO1042 VCC2 while the bus is dominant. MXPP6-3K6130 (1:1.3) is the fallback once its pinout is confirmed |
 | TLV76750DGNR → TPS7A1650QDGNRQ1 | Same package and copper. Pin 2 and pin 6 have no internal connection on this part. Rated 100 mA against a 75 mA load |
-| HM1238NLTP pin 1 | The drawing has no pin-1 mark. The part is symmetric and fits only one way round; check it in the JLCPCB placement preview |
+| HM1238NLTP pin 1 | The drawing has no pin-1 mark; the part fits only one way round. **Pins 1 and 6 are the centre taps**: R0E/T41-R0C wired them as winding ends, which V2 corrects ([V2 notes](v2.md)) |
 | EG1218 and ISO1042DWR stock | 139 and 206. ISO1042BDWR (C2671499) is a drop-in second source |
 
 ## Stock review 2026-11-30 (Nano R0E, 10 boards)

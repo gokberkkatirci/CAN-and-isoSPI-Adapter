@@ -2,6 +2,35 @@
 
 This page covers the current revisions: the **Nano R4 adapter R0E** and the **Teensy 4.1 adapter T41-R0C**. Every JLCPCB part on both BOMs was checked on its JLCPCB part page on **2026-11-24**. The quantities are availability snapshots, not reservations. Recheck stock when you order. Technical ratings come from the manufacturer datasheets, not from marketplace descriptions. The Nano R0E BOM was rechecked for a 10-board order on **2026-11-30**.
 
+## Nano V2 stock check 2026-12-23
+
+Every line covers 10 boards. JLCPCB adds its own spares to the quote.
+
+| Ref | MPN | JLCPCB | Per board | For 10 | Stock |
+|---|---|---|---:|---:|---:|
+| J1, J2 (THT) | KH-2.54FH-1X15P-H8.5 | [C2932676](https://jlcpcb.com/partdetail/C2932676) | 2 | 20 | 350 |
+| T1, T2 | HM1238NLTP-CND | [C49230397](https://jlcpcb.com/partdetail/C49230397) | 2 | 20 | 729 |
+| U2 | ISO1042DWR | [C1848126](https://jlcpcb.com/partdetail/C1848126) | 1 | 10 | 2,132 |
+| U5 | TPS7A1650QDGNRQ1 | [C2832237](https://jlcpcb.com/partdetail/C2832237) | 1 | 10 | 2,451 |
+| SW1 (THT) | EG1218 | [C273394](https://jlcpcb.com/partdetail/C273394) | 1 | 10 | 3,836 |
+| U1 | ADBMS6822WCCSZ-RL | [C19190031](https://jlcpcb.com/partdetail/C19190031) | 1 | 10 | 4,687 |
+| T3 | MXPP6-3K6110 | [C19943838](https://jlcpcb.com/partdetail/C19943838) | 1 | 10 | 5,178 |
+| J3 (THT) | KF128-5.08-3P-AA | [C474953](https://jlcpcb.com/partdetail/C474953) | 1 | 10 | 17,377 |
+| D1 | PESD2CANFD24V-TR | [C552486](https://jlcpcb.com/partdetail/C552486) | 1 | 10 | 19,531 |
+| U4 | SN6505BDBVR | [C74518](https://jlcpcb.com/partdetail/C74518) | 1 | 10 | 25,253 |
+| U3 | TPS2553DBVR | [C55266](https://jlcpcb.com/partdetail/C55266) | 1 | 10 | 28,936 |
+| R10 | 1206W4F8202T5E | [C17979](https://jlcpcb.com/partdetail/C17979) | 1 | 10 | 47,053 |
+| J4, J5 (THT) | KF128-5.08-2P-AA | [C474952](https://jlcpcb.com/partdetail/C474952) | 2 | 20 | 62,276 |
+| R5, R6 | 1206W4F2400T5E | [C17961](https://jlcpcb.com/partdetail/C17961) | 2 | 20 | 102,448 |
+| C3, C4, C9, C11, C13, C14 | CL31B106KAHNNNE | [C14860](https://jlcpcb.com/partdetail/C14860) | 6 | 60 | 892,644 |
+| R9 | 1206W4F1003T5E | [C17900](https://jlcpcb.com/partdetail/C17900) | 1 | 10 | 983,789 |
+| C1, C2, C5–C8, C10, C12 | CL31B104KBCNNNC | [C24497](https://jlcpcb.com/partdetail/C24497) | 8 | 80 | 1,189,378 |
+| R3, R4 | RC1206FR-07100RL | [C137392](https://jlcpcb.com/partdetail/C137392) | 2 | 20 | 1,285,146 |
+| R1, R2, R7, R8 | 1206W4F1002T5E | [C17902](https://jlcpcb.com/partdetail/C17902) | 4 | 40 | 1,753,235 |
+| D2, D3 | SS14 | [C2480](https://jlcpcb.com/partdetail/C2480) | 2 | 20 | 2,658,474 |
+
+**J4/J5 changed for V2.** The Phoenix 1715721 is down to 3 (C5183929). V2 uses the Cixi Kefa KF128-5.08-2P-AA ([C474952](https://jlcpcb.com/partdetail/C474952)), the 2-pole version of the part already used for J3. It has the same 5.08 mm pitch and fits the same holes. Going by the J3 dimensions, the body is 0.9 mm deeper than the Phoenix part and its wire side ends about 0.2 mm inside the board edge. It is rated 250 V / 24 A, and the placement and Gerbers stay the same. **Check the terminal's voltage rating against your system** before using the isoSPI port on a high-voltage pack.
+
 ## Stock check 2026-11-30 (Nano R0E, 10 boards)
 
 Checked through JLCPCB's parts search for an order of 10 Nano boards, after the [BOM update](#nano-r0e-bom-update-2026-11-30). Every line covers the order. JLCPCB adds its own attrition spares to the quote.
@@ -35,7 +64,7 @@ ISO1042DWR was the part to watch on 2026-11-30: it fell from 206 to 83 in six da
 
 JLCPCB lists C552486 as "SC-70", but the Nexperia datasheet behind the listing is the SOT23 PESD2CANFD24V-T (pins 1 and 2 cathodes, pin 3 common), which matches the footprint.
 
-The Teensy T41-R0C BOM still uses C480516 for its six isoSPI terminals, with only 2 left. Switch it to C5183929, the same Phoenix 1715721, before ordering Teensy boards.
+The Teensy T41-R0C BOM still uses C480516 for its six isoSPI terminals, with only 2 left. The other listing of the same part, C5183929, had only 3 on 2026-12-23. Switch it to KF128-5.08-2P-AA (C474952), as on V2, before ordering Teensy boards.
 
 ## Stock check 2026-11-24
 
@@ -113,7 +142,7 @@ These match the SM91801AL-E ratings that the design was built around. It is a si
 
 No JLCPCB-stocked isoSPI transformer with a 1 kV working rating had thousands in stock on 2026-11-24. A Sumida isoSPI transformer with several thousand in stock has no working-voltage rating in its datasheet. The Pulse HM2101NL/HM2103NL and Bourns SM91502AL state *functional* insulation only. None of these meet the requirement, so HM1238NLTP is the best stocked choice. Its 749 parts cover 124 Teensy boards or 374 Nano boards.
 
-The windings are symmetric and the centre taps are not connected. The datasheet drawing has no pin-1 mark, but the 3.81/2.54 mm lead pitch lets the part fit only one way round. The footprint assumes straight-across polarity (1–6, 3–4). An isoSPI pair is differential and its polarity does not matter at the cable side. Still, check the part outline in JLCPCB's placement preview.
+**Pinout (corrected 2026-12-21):** the centre taps are **pins 1 and 6**; the chip-side winding is 2–3 and the cable-side winding is 5–4. R0E and T41-R0C wrongly drove pins 1 and 6 and left 2 and 5 open; V2 uses 2/3 and 5/4 and leaves the centre taps unconnected ([V2 notes](v2.md)). The datasheet drawing has no pin-1 mark, but the 3.81/2.54 mm lead pitch lets the part fit only one way round. An isoSPI pair is differential and its polarity does not matter at the cable side. Still, check the part outline in JLCPCB's placement preview.
 
 ### CAN supply transformer: Maxinmicro MXPP6-3K6110
 

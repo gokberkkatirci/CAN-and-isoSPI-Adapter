@@ -1,5 +1,7 @@
 # R0E notes (Nano R4 adapter)
 
+> **Superseded by [V2](v2.md).** R0E drives the HM1238NLTP centre taps (pins 1 and 6) instead of the winding ends, so isoSPI does not work without rework. Found on the bench on 2026-12-21.
+
 R0E keeps the R0D schematic, outline and most of its copper. On 2026-11-24, JLCPCB no longer stocked three R0D parts, so R0E replaces them with stocked parts. The reasons for each part choice and the full stock list are in [components](components.md#changes-for-stock-r0e-t41-r0c).
 
 ![R0E top render](images/board-r0e-top.png)
@@ -36,5 +38,5 @@ A quick-start guide and terminal pin labels were added to the back silkscreen (b
 ## Still open
 
 - **CAN supply headroom.** The MXPP6-3K6110 is 1:1.1 where the 760390014 was 1:1.3. The TPS7A16 runs near dropout, and the ISO1042 bus side gets an estimated 4.7–4.9 V at full dominant load (minimum 4.5 V). Measure CAN 5V at TP3 against TP4 with the bus dominant at the lowest USB voltage you expect. The fallback is the 1:1.3 MXPP6-3K6130 once its pinout is confirmed.
-- **HM1238NLTP pin 1.** The datasheet drawing has no pin-1 mark. The part is symmetric and its 3.81/2.54 mm lead pitch lets it fit only one way round, but check the outline in JLCPCB's placement preview.
+- **HM1238NLTP pin 1.** Pin 1 is a centre tap, so R0E is wired wrongly; fixed in [V2](v2.md).
 - Open items carried over from [R0D](r0d.md#still-open): ADBMS6822 decoupling and insulation class.

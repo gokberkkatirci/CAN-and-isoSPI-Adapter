@@ -2,9 +2,9 @@
 
 Two USB adapters for battery-management bench work. Both connect a host PC to isolated Classical CAN and isoSPI, with socketed controller modules and switchable CAN termination.
 
-| | [Nano R4 · R0E](#nano-r4-adapter-r0e) | [Teensy 4.1 · T41-R0C](#teensy-41-adapter-t41-r0c) |
+| | [Nano R4 · V2](#nano-r4-adapter-v2) | [Teensy 4.1 · T41-R0C](#teensy-41-adapter-t41-r0c) |
 |---|:---:|:---:|
-| Top view | <a href="docs/images/board-r0e-top.png"><img src="docs/images/board-r0e-top.png" alt="Nano R4 R0E top render with one CAN terminal and two isoSPI terminals" width="285"></a> | <a href="docs/images/board-t41-r0c-top.png"><img src="docs/images/board-t41-r0c-top.png" alt="Teensy 4.1 T41-R0C top render with six DSUB-9 CAN connectors and six isoSPI terminals" width="450"></a> |
+| Top view | <a href="docs/images/board-v2-top.png"><img src="docs/images/board-v2-top.png" alt="Nano R4 V2 top render with one CAN terminal and two isoSPI terminals" width="285"></a> | <a href="docs/images/board-t41-r0c-top.png"><img src="docs/images/board-t41-r0c-top.png" alt="Teensy 4.1 T41-R0C top render with six DSUB-9 CAN connectors and six isoSPI terminals" width="450"></a> |
 | Controller | Arduino Nano R4 (socketed) | Teensy 4.1 (socketed) |
 | USB | Nano's own USB-C | Carrier USB-C for power and data |
 | CAN ports | 1, screw terminal | 6, vertical DSUB-9 female (CiA 303-1 pinout) |
@@ -12,11 +12,13 @@ Two USB adapters for battery-management bench work. Both connect a host PC to is
 | CAN termination | 120 Ω slide switch | 120 Ω slide switch on every port |
 | isoSPI ports | 2 (MAIN, AUX) | 6 |
 | Board | 82 × 64 mm, 4 layers | 216 × 120 mm, 6 layers |
-| Prototype files | [Nano Gerbers, BOM and CPL](manufacturing/prototype/R0E/) | [Teensy Gerbers, BOM and CPL](manufacturing/prototype/T41-R0C/) |
+| Prototype files | [Nano Gerbers, BOM and CPL](manufacturing/prototype/V2/) | [Teensy Gerbers, BOM and CPL](manufacturing/prototype/T41-R0C/) |
 
 > **Prototype status.** Both boards pass their recorded KiCad ERC, DRC and schematic-parity checks. Every JLCPCB part on both BOMs was in stock on 2026-11-24. On 2026-11-30 the Nano BOM was updated for a 10-board order: JLCPCB now assembles every part, through-hole included. Hardware bring-up and insulation qualification are pending. The 1,000 V DC pack and 3 m isoSPI cable targets remain unqualified. The manufacturing files are for prototype review. See the [bench verification plan](tests/verification-plan.md).
 
-## Nano R4 adapter (R0E)
+## Nano R4 adapter (V2)
+
+> **V2 fixes the isoSPI transformer wiring of R0E (2026-12-21).** The HM1238NLTP centre taps are pins 1 and 6; R0E drove them instead of the winding ends, so its isoSPI pulses are too weak for a slave to answer. Order V2. R0E boards work on isoSPI after a two-bridge rework per transformer ([V2 notes](docs/v2.md)). The Teensy T41-R0C has the same fault.
 
 | Interface | Hardware |
 |---|---|
@@ -38,11 +40,11 @@ Orient the board with USB-C at the top. The left terminal is marked **CAN H**, *
 
 R0E replaces three parts that JLCPCB no longer stocked: the isoSPI transformers (now HM1238NLTP), the CAN supply transformer (now MXPP6-3K6110) and the CAN LDO (now TPS7A1650-Q1). See the [R0E notes](docs/r0e.md). Mounting hole H3 is close to the AUX terminal and must take **nylon hardware only**; the silkscreen says so ([R0D notes](docs/r0d.md)).
 
-- [KiCad project](hardware/kicad/CAN_isoSPI_adapter.kicad_pro), [schematic](hardware/kicad/CAN_isoSPI_adapter.kicad_sch) and [routed PCB](hardware/kicad/CAN_isoSPI_adapter.kicad_pcb)
+- [KiCad project V2](hardware/kicad-V2/CAN_isoSPI_adapter.kicad_pro), [schematic](hardware/kicad-V2/CAN_isoSPI_adapter.kicad_sch) and [routed PCB](hardware/kicad-V2/CAN_isoSPI_adapter.kicad_pcb); R0E as produced stays in [hardware/kicad](hardware/kicad/)
 - [User manual](docs/user-manual-nano-r4.md) — flashing, checking, wiring, connecting to CAN and isoSPI
 - [CAN guide](docs/can-guide.md) — the CAN side in detail: protocol, timing, limits, error codes, bus safety, Python reference (written for people and AI agents)
 - [Nano R4 firmware](firmware/README.md#nano-r4-adapter)
-- [R0E fabrication files](manufacturing/prototype/R0E/README.md) and [checks](tests/R0E/)
+- [V2 fabrication files](manufacturing/prototype/V2/README.md) and [checks](tests/V2/); [R0E fabrication files](manufacturing/prototype/R0E/README.md) (needs rework)
 
 ## Teensy 4.1 adapter (T41-R0C)
 

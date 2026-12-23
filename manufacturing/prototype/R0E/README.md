@@ -1,5 +1,7 @@
 # Nano R4 adapter R0E manufacturing files (JLCPCB)
 
+> **Do not order R0E: order [V2](../V2/README.md).** R0E wires the HM1238NLTP centre taps (pins 1 and 6) as winding ends, so isoSPI needs rework on every board ([V2 notes](../../../docs/v2.md)).
+
 **Status: lab prototype, ready to order.** On 2026-11-30 the BOM was updated so that JLCPCB can assemble every part on the board, through-hole parts included. On 2026-12-02 a quick-start guide was added to the back silkscreen. Every part was in stock for an order of 10 boards on 2026-12-02 ([stock check](../../../docs/components.md#stock-check-2026-11-30-nano-r0e-10-boards)). Only the Arduino Nano R4 is bought separately.
 
 | File | Contents |

@@ -1,0 +1,24 @@
+board 82.1 x 64.1 mm (with edge line), 4 layers, 1.6 mm
+ok   trace width                                  0.200 mm   limit 0.09   
+ok   copper gap, F.Cu                             0.154 mm   limit 0.10   /USB_5V via / /CAN_ENABLE trace
+ok   copper gap, In1.Cu                           0.178 mm   limit 0.10   /USB_5V via / /CS_MAIN via
+ok   copper gap, In2.Cu                           0.164 mm   limit 0.10   /CS_MAIN via / /INTR_MAIN trace
+ok   copper gap, B.Cu                             0.165 mm   limit 0.10   /INTR_AUX via / /USB_GND trace
+ok   via hole                                     0.300 mm   limit 0.20   
+ok   via diameter (0.45 = no extra cost)          0.600 mm   limit 0.45   
+ok   through-hole annular ring                    0.350 mm   limit 0.20   J1.1
+ok   via annular ring                             0.150 mm   limit 0.05   
+ok   unplated hole                                3.200 mm   limit 0.50   
+ok   hole to hole, vias                           0.481 mm   limit 0.20   via /USB_5V / via /CS_MAIN
+ok   hole to hole, pads                           0.721 mm   limit 0.45   J2.7 / via /SPI_COPI
+ok   via hole to other trace                      0.305 mm   limit 0.20   via /USB_5V / /CAN_ENABLE
+ok   pad hole to other trace                      0.510 mm   limit 0.28   J1.10 / /CAN_RX
+ok   solder mask bridge between SMD pads          0.250 mm   limit 0.10   U1.2 / U1.1
+ok   smallest SMD pad side                        0.250 mm   limit 0.25   
+note via holes touching SMD pads: 0 []
+ok   trace or via to board edge                   4.400 mm   limit 0.20   /SPI_SCK
+ok   silkscreen text height                       1.000 mm   limit 1.00   
+ok   silkscreen text stroke                       0.150 mm   limit 0.15   
+ok   pad to silkscreen, F.Silkscreen              0.160 mm   limit 0.15   Circle / TP3.1
+ok   pad to silkscreen, B.Silkscreen              1.163 mm   limit 0.15   Text / J4.2
+RESULT: all within JLCPCB limits
