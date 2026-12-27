@@ -1,6 +1,6 @@
 # CAN and isoSPI Adapters
 
-Two USB adapters for battery-management bench work. Both connect a host PC to isolated Classical CAN and isoSPI, with socketed controller modules and switchable CAN termination.
+Two USB adapters for general CAN and isoSPI bench work. Both connect a host PC to isolated Classical CAN and isoSPI, with socketed controller modules and switchable CAN termination.
 
 > **Personal project, not a product.** These are hobby designs, and the files are intended for hobby use. The boards are designed privately from public datasheets and application notes, as general-purpose tools for ordinary CAN and isoSPI signals. They have nothing to do with any employer, company product or customer.
 >
