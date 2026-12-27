@@ -318,7 +318,7 @@ The board has 13 test points (1.5 mm pads) accessible with a scope or multimeter
 
 - This is a bench prototype. Board creepage, insulation coordination and enclosure clearances have not been certified.
 - The CAN isolation is intended for low-voltage CAN networks.
-- The isoSPI transformer working voltage is rated 1 kV DC (basic insulation). Do not rely on this for safety isolation.
+- The isoSPI transformer working voltage is rated 1 kV DC (basic insulation). This is a rating of the part, not of the board. Do not rely on it for safety isolation, and do not connect the adapter to energized high-voltage systems.
 - Always verify the CAN bus termination (120 Ω on both ends) before connecting the adapter to a live bus.
 
 ## Firmware 0.2.0 additions

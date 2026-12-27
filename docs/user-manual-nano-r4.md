@@ -98,7 +98,7 @@ Hold the board with the USB-C connector at the top. The back silkscreen repeats 
 
 - **CAN termination:** set the slide switch to **120R** only if the adapter sits at an end of the bus that has no terminator yet. On a bus that already has both end terminators, leave it off. A correctly terminated, unpowered bus measures about 60 Ω between H and L.
 - The CAN side has an isolated supply that the firmware switches on with `CAN OPEN`, and off with `CAN CLOSE`, at reset, or when the USB session ends.
-- isoSPI pairs float: never connect them to any ground. isoSPI wiring can carry battery high voltage, so disconnect the pack before touching any terminal.
+- isoSPI pairs float: never connect them to any ground. Do not connect the adapter to an energized high-voltage battery. The isoSPI wiring of such a battery can itself carry high voltage, so disconnect the battery before touching any terminal.
 - **Mounting hole H3** next to the AUX terminal takes **nylon hardware only**.
 
 ## 5  Connect to a CAN bus

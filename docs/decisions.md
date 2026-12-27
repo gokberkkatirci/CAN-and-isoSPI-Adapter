@@ -4,12 +4,11 @@ Updated 2026-11-24. The planning decisions below precede the [R0A prototype impl
 
 ## Recorded decisions
 
-- isoSPI is the battery-monitor interface; slave families are ADBMS1818 and ADBMS6832.
+- isoSPI is the interface to cell monitors.
 - Native MCU USB carries commands and data; the bridge firmware is a bench reference, and application firmware is out of scope.
 - Arduino Nano R4 with headers (ABX00143) is the controller baseline.
 - Two female sockets and the Nano's own edge-accessible USB-C port are proposed.
-- The 1 kV requirement means working voltage. Battery-context interpretation: 1,000 V DC continuous across each isoSPI barrier.
-- Use isoSPI transformers rated for 1,000 V DC working voltage with basic insulation. The original Bourns SM91801AL-E was replaced in R0E/T41-R0C by the CND-tek HM1238NLTP, which has the same ratings, because JLCPCB had run out of the Bourns part (decision 2026-11-24). Do not substitute a functional-insulation part without reviewing the system requirement.
+- Use isoSPI transformers rated for 1,000 V DC working voltage with basic insulation. The original Bourns SM91801AL-E was replaced in R0E/T41-R0C by the CND-tek HM1238NLTP, which has the same ratings, because JLCPCB had run out of the Bourns part (decision 2026-11-24). Do not substitute a functional-insulation part. The rating belongs to the transformer, not to the board: the boards are not intended for energized high-voltage systems.
 - Four layers, <100 × 100 mm, predominantly 1206 passives, switchable CAN termination and opposite-edge screw terminals.
 - Native KiCad source in a public repository. R0B adds compact placement, diagnostic pads and Nano R4 bench firmware.
 
@@ -17,10 +16,9 @@ Updated 2026-11-24. The planning decisions below precede the [R0A prototype impl
 
 | Item | Why it matters | Current disposition |
 |---|---|---|
-| Exact 6832 suffix/full documentation and both slave schematics | Timing, polarity, magnetics and matching | Public short datasheet is insufficient for full sign-off |
+| Timing, polarity and matching of the connected cell monitor | Reliable communication | Check the public datasheet of the part you connect |
 | Cable type, impedance, maximum length and chain size | Link margin and termination | Open |
-| Basic vs reinforced insulation, altitude, pollution degree, CTI, transient environment | Board and enclosure insulation coordination | Basic-insulation component selected (HM1238NLTP); system requirement open |
-| Maximum actual pack-to-USB voltage including tolerance | 1,000 V is a limit, not extra transient margin | Open |
+| Basic vs reinforced insulation, altitude, pollution degree, CTI, transient environment | Board and enclosure insulation coordination | Basic-insulation component selected (HM1238NLTP); the complete board has not been assessed |
 | CAN-side isolation/fault environment | Isolated DC/DC selection and TVS coordination | Low-voltage CAN network assumed; no 1 kV CAN working claim |
 | Exact Nano/socket mechanics and current path | USB access, power droop, retention | Verify physical module and official drawing |
 | Sustained logging workload and tolerated loss/host stalls | 32 KB RAM may constrain acquisition | Validate with the application firmware |
@@ -56,7 +54,7 @@ Fixed in Teensy [T41-R0B](t41-r0b.md): VUSB supply (pads kept joined), USB D+/D�
 
 | Open item | Disposition |
 |---|---|
-| Basic vs reinforced insulation | The isoSPI transformer (HM1238NLTP, formerly SM91801AL-E) is basic insulation and the USB side is touchable through the host PC. A product for 1,000 V packs needs reinforced insulation (about 10 mm creepage on the PCB instead of 8 mm) or a second barrier such as a USB isolator. System decision required |
+| Basic vs reinforced insulation | The isoSPI transformer (HM1238NLTP, formerly SM91801AL-E) is basic insulation and the USB side is touchable through the host PC. The boards are therefore not suited for energized high-voltage systems |
 | ADBMS6822 decoupling | Capacitors sit 4–7 mm (Nano) and 6–11 mm (Teensy) from the VDD, VP and VDDS pins; the datasheet asks for at least 1 µF as close as possible to VDD. Add a 100 nF capacitor at each pin in the next layout revision |
 | isoSPI termination and filtering | Plain 100 Ω termination. ADI's evaluation board uses a split termination with a capacitor and RC filters on IP/IM; compare EMC margin on the bench |
 | Teensy hot-plug capacitance | About 13–17 µF on +5 V, above the USB 10 µF limit; measure inrush |

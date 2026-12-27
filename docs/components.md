@@ -130,7 +130,7 @@ The parts below replace parts that JLCPCB could no longer supply. The details ar
 
 ### isoSPI transformer: CND-tek HM1238NLTP
 
-The isoSPI requirement is **1,000 V DC working voltage with basic insulation** across each transformer ([hardware plan](hardware-plan.md#requirements-and-selection)). The HM1238NLTP datasheet states:
+The isoSPI transformers were selected for **1,000 V DC working voltage with basic insulation**. This is a rating of the part, not of the board ([hardware plan](hardware-plan.md#requirements-and-selection)). The HM1238NLTP datasheet states:
 
 - 1,000 V DC working voltage
 - basic insulation per ISO 6469 / IEC 61558

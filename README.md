@@ -18,7 +18,7 @@ Two USB adapters for battery-management bench work. Both connect a host PC to is
 | Board | 82 × 64 mm, 4 layers | 216 × 120 mm, 6 layers |
 | Prototype files | [Nano Gerbers, BOM and CPL](manufacturing/prototype/V2/) | [Teensy Gerbers, BOM and CPL](manufacturing/prototype/T41-R0D/) |
 
-> **Prototype status.** Both boards pass their recorded KiCad ERC, DRC and schematic-parity checks. Every JLCPCB part on both BOMs was in stock on 2026-11-24. On 2026-11-30 the Nano BOM was updated for a 10-board order: JLCPCB now assembles every part, through-hole included. The Nano R4 adapter has been built as revision R0E and works on the bench; its isoSPI MAIN port needed a transformer rework, and AUX has not been tested ([V2 notes](docs/v2.md)). V2, which contains the fix, and the Teensy 4.1 adapter have not been built yet. Insulation qualification is pending. The 1,000 V DC pack and 3 m isoSPI cable targets remain unqualified. The manufacturing files are for prototype review. See the [bench verification plan](tests/verification-plan.md).
+> **Prototype status.** Both boards pass their recorded KiCad ERC, DRC and schematic-parity checks. Every JLCPCB part on both BOMs was in stock on 2026-11-24. On 2026-11-30 the Nano BOM was updated for a 10-board order: JLCPCB now assembles every part, through-hole included. The Nano R4 adapter has been built as revision R0E and works on the bench; its isoSPI MAIN port needed a transformer rework, and AUX has not been tested ([V2 notes](docs/v2.md)). V2, which contains the fix, and the Teensy 4.1 adapter have not been built yet. The insulation has not been tested, so the boards are not intended for energized high-voltage systems. The manufacturing files are for prototype review. See the [bench verification plan](tests/verification-plan.md).
 
 ## Nano R4 adapter (V2)
 
@@ -82,7 +82,7 @@ R0D corrects the isoSPI transformer pins on all six ports, as V2 did for the Nan
 
 ## Prototype limits
 
-The PCB rules require **8 mm copper clearance** around each floating isoSPI cable domain. The **1 kV DC** transformer working rating applies to the HM1238NLTP, which provides basic insulation. Protective insulation still needs to be established for the complete system, including PCB creepage, mounting, cables and enclosure. The CAN ports are intended for low-voltage CAN networks.
+The PCB rules require **8 mm copper clearance** around each floating isoSPI cable domain. The **1 kV DC** transformer working rating applies to the HM1238NLTP, which provides basic insulation. It is a rating of that part, not of the board. The insulation of the complete boards has not been designed or tested as protection, so do not connect them to energized high-voltage systems. The CAN ports are intended for low-voltage CAN networks.
 
 On 2026-11-24 JLCPCB stocked every part. On 2026-11-30 the Nano BOM covered 10 boards, with ISO1042DWR (83) the scarcest part ([Nano stock check](docs/components.md#stock-check-2026-11-30-nano-r0e-10-boards)). The Teensy T41-R0D uses the same isoSPI terminal as V2, KF128-5.08-2P-AA (C474952); its other parts were last checked on 2026-11-24 ([stock list](docs/components.md#stock-check-2026-11-24)). Recheck stock, placement rotations, through-hole assembly and socket fit before ordering. See the [design decisions](docs/decisions.md) and [manufacturing workflow](manufacturing/README.md).
 
