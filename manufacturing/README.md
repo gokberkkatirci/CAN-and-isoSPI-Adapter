@@ -1,5 +1,7 @@
 # Manufacturing workflow
 
+The manufacturing files are licensed under the [CERN-OHL-P v2](../LICENSE), without any warranty.
+
 Prototype exports: [Nano R4 adapter V2](prototype/V2/README.md) (R0E [as produced](prototype/R0E/README.md), needs rework) and [Teensy 4.1 adapter T41-R0D](prototype/T41-R0D/README.md). Each contains the BOM, CPL, Gerber and drill data exported from the checked native source, with ordering steps. All parts were in stock at JLCPCB on 2026-11-24. Review stock, PCBA rotations, mechanical fit and the intended test scope before ordering.
 
 ## Release sequence

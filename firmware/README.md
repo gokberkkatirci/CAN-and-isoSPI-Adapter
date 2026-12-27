@@ -1,6 +1,6 @@
 # Firmware
 
-Two USB-serial bridge sketches: [Nano R4 adapter](#nano-r4-adapter) and [Teensy 4.1 adapter](#teensy-41-adapter). Both use the same line-based ASCII protocol style.
+Two USB-serial bridge sketches: [Nano R4 adapter](#nano-r4-adapter) and [Teensy 4.1 adapter](#teensy-41-adapter). Both use the same line-based ASCII protocol style. Everything in this folder is licensed under the [MIT License](LICENSE).
 
 ## Nano R4 adapter
 

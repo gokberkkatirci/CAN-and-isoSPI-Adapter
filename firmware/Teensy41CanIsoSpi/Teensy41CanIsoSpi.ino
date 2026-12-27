@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 gokberkkatirci
+// SPDX-License-Identifier: MIT
+
 // USB bridge for the six-CAN / six-isoSPI Teensy 4.1 carrier (CAN6_isoSPI6_T41 R0A and R0B).
 //
 // CAN1-CAN3 use the i.MX RT1062 FlexCAN controllers (FlexCAN_T4, bundled with

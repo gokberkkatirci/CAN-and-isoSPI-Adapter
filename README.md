@@ -2,6 +2,10 @@
 
 Two USB adapters for battery-management bench work. Both connect a host PC to isolated Classical CAN and isoSPI, with socketed controller modules and switchable CAN termination.
 
+> **Personal project, not a product.** These are hobby designs, and the files are intended for hobby use. The boards are designed privately from public datasheets and application notes, as general-purpose tools for ordinary CAN and isoSPI signals. They have nothing to do with any employer, company product or customer.
+>
+> **Unqualified engineering prototypes. Not intended for connection to energized high-voltage systems.** The boards are not certified, their insulation has not been tested, and they come without any warranty.
+
 | | [Nano R4 · V2](#nano-r4-adapter-v2) | [Teensy 4.1 · T41-R0D](#teensy-41-adapter-t41-r0d) |
 |---|:---:|:---:|
 | Top view | <a href="docs/images/board-v2-top.png"><img src="docs/images/board-v2-top.png" alt="Nano R4 V2 top render with one CAN terminal and two isoSPI terminals" width="285"></a> | <a href="docs/images/board-t41-r0d-top.png"><img src="docs/images/board-t41-r0d-top.png" alt="Teensy 4.1 T41-R0D top render with six DSUB-9 CAN connectors and six isoSPI terminals" width="450"></a> |
@@ -14,7 +18,7 @@ Two USB adapters for battery-management bench work. Both connect a host PC to is
 | Board | 82 × 64 mm, 4 layers | 216 × 120 mm, 6 layers |
 | Prototype files | [Nano Gerbers, BOM and CPL](manufacturing/prototype/V2/) | [Teensy Gerbers, BOM and CPL](manufacturing/prototype/T41-R0D/) |
 
-> **Prototype status.** Both boards pass their recorded KiCad ERC, DRC and schematic-parity checks. Every JLCPCB part on both BOMs was in stock on 2026-11-24. On 2026-11-30 the Nano BOM was updated for a 10-board order: JLCPCB now assembles every part, through-hole included. Hardware bring-up and insulation qualification are pending. The 1,000 V DC pack and 3 m isoSPI cable targets remain unqualified. The manufacturing files are for prototype review. See the [bench verification plan](tests/verification-plan.md).
+> **Prototype status.** Both boards pass their recorded KiCad ERC, DRC and schematic-parity checks. Every JLCPCB part on both BOMs was in stock on 2026-11-24. On 2026-11-30 the Nano BOM was updated for a 10-board order: JLCPCB now assembles every part, through-hole included. The Nano R4 adapter has been built as revision R0E and works on the bench; its isoSPI MAIN port needed a transformer rework, and AUX has not been tested ([V2 notes](docs/v2.md)). V2, which contains the fix, and the Teensy 4.1 adapter have not been built yet. Insulation qualification is pending. The 1,000 V DC pack and 3 m isoSPI cable targets remain unqualified. The manufacturing files are for prototype review. See the [bench verification plan](tests/verification-plan.md).
 
 ## Nano R4 adapter (V2)
 
@@ -82,4 +86,14 @@ The PCB rules require **8 mm copper clearance** around each floating isoSPI cabl
 
 On 2026-11-24 JLCPCB stocked every part. On 2026-11-30 the Nano BOM covered 10 boards, with ISO1042DWR (83) the scarcest part ([Nano stock check](docs/components.md#stock-check-2026-11-30-nano-r0e-10-boards)). The Teensy T41-R0D uses the same isoSPI terminal as V2, KF128-5.08-2P-AA (C474952); its other parts were last checked on 2026-11-24 ([stock list](docs/components.md#stock-check-2026-11-24)). Recheck stock, placement rotations, through-hole assembly and socket fit before ordering. See the [design decisions](docs/decisions.md) and [manufacturing workflow](manufacturing/README.md).
 
-No license has been selected yet; see [publication notes](docs/publication.md).
+## License
+
+This is open source hardware. You may use, study, change, build and sell it, as long as you keep the license notices and say what you changed.
+
+| Part | License |
+|---|---|
+| Hardware: KiCad projects, design scripts, manufacturing files, documentation and images | [CERN-OHL-P v2](LICENSE) (permissive) |
+| Firmware and host tools in [firmware](firmware/) | [MIT](firmware/LICENSE) |
+| `TestPoint_Pad_D1.5mm_SilkGap.kicad_mod`, a modified KiCad library footprint | [CC BY-SA 4.0 with the KiCad exception](https://www.kicad.org/libraries/license/) |
+
+Copyright and warranty notices are in [NOTICE](NOTICE). If you share a modified version, describe your change in [CHANGES.txt](CHANGES.txt). Parts from other sources are listed in [third-party materials](THIRD_PARTY.md). Product and company names belong to their owners.

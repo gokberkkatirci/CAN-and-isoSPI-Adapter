@@ -1,0 +1,20 @@
+CAN and isoSPI Adapters
+Source location: https://github.com/gokberkkatirci/CAN-and-isoSPI-Adapter
+
+Copyright 2026 gokberkkatirci (https://github.com/gokberkkatirci)
+
+This source describes Open Hardware and is licensed under the CERN-OHL-P v2.
+
+You may redistribute and modify this source and make products using it under
+the terms of the CERN-OHL-P v2 (https://cern.ch/cern-ohl). This source is
+distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING OF
+MERCHANTABILITY, SATISFACTORY QUALITY AND FITNESS FOR A PARTICULAR PURPOSE.
+Please see the CERN-OHL-P v2 for applicable conditions.
+
+Two parts have their own license:
+
+- firmware/ is licensed under the MIT License (firmware/LICENSE).
+- hardware/kicad-V2/Carrier.pretty/TestPoint_Pad_D1.5mm_SilkGap.kicad_mod is a
+  modified KiCad library footprint. It stays under the KiCad library license:
+  CC BY-SA 4.0 with the KiCad exception for designs
+  (https://www.kicad.org/libraries/license/).

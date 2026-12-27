@@ -145,7 +145,7 @@ Wire the slave's isoSPI port to **MAIN** (or AUX), + to + and − to −. The fi
 - `MAIN_WAKE`/`AUX_WAKE` in `STATUS` only show the adapter's own transceiver (the last port used). They do not prove a slave answered.
 - Before writing anything to a battery monitor, start with read-only commands, such as reading its serial ID or configuration.
 
-**Status:** R0E boards need a transformer rework before isoSPI works ([V2 notes](v2.md#reworking-r0e-boards)). On 2026-12-21, reworked R0E boards read two ADBMS6832M slaves (2 × 16 cells) over MAIN at 500 kHz and 1 MHz. V2 has the fix in copper but has not been built yet. See the [verification plan](../tests/verification-plan.md).
+**Status:** R0E boards need a transformer rework before isoSPI works ([V2 notes](v2.md#reworking-r0e-boards)). On 2026-12-21, reworked R0E boards read isoSPI cell monitors over MAIN at 500 kHz and 1 MHz. V2 has the fix in copper but has not been built yet. See the [verification plan](../tests/verification-plan.md).
 
 ## 8  Troubleshooting
 

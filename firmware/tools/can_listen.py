@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 gokberkkatirci
+# SPDX-License-Identifier: MIT
 """Receive-only CAN listener for the Nano R4 CAN/isoSPI adapter.
 
 Opens CAN at ONE bit rate, polls frames for a while, prints a per-ID summary

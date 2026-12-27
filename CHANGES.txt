@@ -1,0 +1,10 @@
+Changes to the CAN and isoSPI adapters
+
+If you share a modified version, add a line here with the date and a short
+description of your change (CERN-OHL-P v2, section 3.3 b). Do not remove
+earlier entries.
+
+2026-12-27  First release under the CERN-OHL-P v2 (hardware) and the MIT
+            License (firmware). Current revisions: Nano R4 adapter V2 and
+            Teensy 4.1 adapter T41-R0D. Earlier changes are described in docs/
+            and in the Git history.

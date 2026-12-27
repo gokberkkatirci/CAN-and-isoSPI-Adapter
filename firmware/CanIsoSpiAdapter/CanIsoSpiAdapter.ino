@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 gokberkkatirci
+// SPDX-License-Identifier: MIT
+
 #include <Arduino.h>
 #include <Arduino_CAN.h>
 #include <SPI.h>

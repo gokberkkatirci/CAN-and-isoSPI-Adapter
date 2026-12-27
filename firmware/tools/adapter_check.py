@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 gokberkkatirci
+# SPDX-License-Identifier: MIT
 """List Nano R4 CAN/isoSPI adapters and check the firmware on one of them.
 
 Read-only: sends PING, STATUS and CAN RX (expects "ERR can-closed"). It never
