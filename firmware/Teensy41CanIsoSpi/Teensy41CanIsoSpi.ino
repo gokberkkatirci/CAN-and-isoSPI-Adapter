@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 gokberkkatirci
 // SPDX-License-Identifier: MIT
 
-// USB bridge for the six-CAN / six-isoSPI Teensy 4.1 carrier (CAN6_isoSPI6_T41 R0A and R0B).
+// USB bridge for the six-CAN / six-isoSPI Teensy 4.1 carrier (CAN6_isoSPI6_T41).
 //
 // CAN1-CAN3 use the i.MX RT1062 FlexCAN controllers (FlexCAN_T4, bundled with
 // Teensyduino). CAN4-CAN6 use MCP2518FD controllers on SPI1 (ACAN2517FD
@@ -14,6 +14,9 @@
 #include <EEPROM.h>
 #include <FlexCAN_T4.h>
 #include <SPI.h>
+
+#include "Protocol.h"
+#include "Bms.h"
 
 #include <stdarg.h>
 #include <stdio.h>
@@ -38,7 +41,8 @@ constexpr uint8_t LedOk = 28;
 constexpr uint8_t LedErr = 29;
 constexpr uint8_t UsbCc1 = A16;                // pin 40
 constexpr uint8_t UsbCc2 = A17;                // pin 41
-constexpr size_t IsoLimit = 64;
+constexpr size_t IsoLimit = 4 + adapter::ProbeBytes;  // 32 devices plus overlength probe
+constexpr size_t LineCapacity = 2 * IsoLimit + 128;
 
 FlexCAN_T4<CAN1, RX_SIZE_256, TX_SIZE_16> flex1;
 FlexCAN_T4<CAN2, RX_SIZE_256, TX_SIZE_16> flex2;
@@ -49,47 +53,53 @@ ACAN2517FD mcp6(McpCs[2], SPI1, McpInt[2]);
 ACAN2517FD *const mcp[3] = {&mcp4, &mcp5, &mcp6};
 
 uint32_t canRate[6] = {0, 0, 0, 0, 0, 0};       // kbit/s, 0 when closed
-uint32_t canError[6] = {0, 0, 0, 0, 0, 0};
+uint32_t canError[6] = {0, 0, 0, 0, 0, 0};  // last raw ESR1 / MCP TREC
+bool busOff[6] = {};
+bool starting[6] = {};
+bool budgetFault = false;
+uint32_t txQueued[6] = {}, rxReceived[6] = {}, rxDropped[6] = {};
+uint32_t rxOverrun[6] = {}, rxUnsupported[6] = {};
+struct Frame {
+  uint32_t id = 0;
+  bool extended = false;
+  uint8_t len = 0;
+  uint8_t data[8] = {};
+};
+adapter::Queue<Frame, 128> rxQueue[6];
+constexpr uint32_t ReplyTimeoutMs = 1000;
+char response[LineCapacity];
+size_t responseSize = 0, responseOffset = 0;
+uint32_t responseStarted = 0;
+adapter::BmsFamily bmsFamily[6] = {};
+size_t bmsCount[6] = {};
+bool bmsValid[6] = {};
+bool usbStalled = false;
 bool powerFault = false;
 
-char request[256];
+char request[LineCapacity];
 size_t requestSize = 0;
 bool discardLine = false;
 bool sessionOpen = false;
 
+// Commands are processed only when the previous reply has left this buffer.
+// Never wait for the host in reply(): supply-fault servicing must keep running.
 void reply(const char *format, ...) {
-  char text[256];
   va_list args;
   va_start(args, format);
-  const int length = vsnprintf(text, sizeof(text), format, args);
+  const int length = vsnprintf(response, sizeof(response), format, args);
   va_end(args);
-  if (length < 0 || static_cast<size_t>(length) >= sizeof(text)) {
-    Serial.print("ERR reply-size\n");
-    return;
+  if (length < 0 || static_cast<size_t>(length) >= sizeof(response)) {
+    strcpy(response, "ERR reply-size\n");
+    responseSize = strlen(response);
+  } else {
+    responseSize = static_cast<size_t>(length);
   }
-  Serial.write(reinterpret_cast<const uint8_t *>(text), static_cast<size_t>(length));
+  responseOffset = 0;
+  responseStarted = millis();
 }
 
-int digit(char c) {
-  if (c >= '0' && c <= '9') return c - '0';
-  if (c >= 'a' && c <= 'f') return c - 'a' + 10;
-  if (c >= 'A' && c <= 'F') return c - 'A' + 10;
-  return -1;
-}
-
-bool number(const char *text, uint32_t base, uint32_t limit, uint32_t &value) {
-  if (!*text) return false;
-  value = 0;
-  for (; *text; ++text) {
-    const int d = digit(*text);
-    if (d < 0 || static_cast<uint32_t>(d) >= base ||
-        value > (limit - static_cast<uint32_t>(d)) / base) {
-      return false;
-    }
-    value = value * base + static_cast<uint32_t>(d);
-  }
-  return true;
-}
+using adapter::digit;
+using adapter::number;
 
 bool fromHex(const char *text, uint8_t *bytes, size_t capacity, size_t &size) {
   const size_t length = strlen(text);
@@ -121,7 +131,7 @@ enum class UsbPower { Unknown, Default, Medium, High };
 UsbPower usbPower(float &volts) {
   const int raw = max(analogRead(UsbCc1), analogRead(UsbCc2));
   volts = raw * 3.3f / 1023.0f;
-  if (volts < 0.2f) return UsbPower::Unknown;
+  if (volts < 0.2f || volts > 2.1f) return UsbPower::Unknown;
   if (volts < 0.66f) return UsbPower::Default;
   if (volts < 1.23f) return UsbPower::Medium;
   return UsbPower::High;
@@ -146,7 +156,9 @@ size_t openCount() {
 
 // ---- CAN ----
 void setLeds() {
-  digitalWrite(LedErr, powerFault ? HIGH : LOW);
+  bool error = powerFault || usbStalled || budgetFault;
+  for (bool off : busOff) error = error || off;
+  digitalWrite(LedErr, error ? HIGH : LOW);
   digitalWrite(LedOk, openCount() ? HIGH : LOW);
 }
 
@@ -155,9 +167,21 @@ void powerOff(size_t ch) {
 }
 
 void stopCan(size_t ch) {
-  if (ch >= 3 && canRate[ch]) mcp[ch - 3]->end();
+  // Disconnect the transceiver before any SPI operation or driver shutdown.
   powerOff(ch);
+  if (canRate[ch]) {
+    if (ch >= 3) {
+      mcp[ch - 3]->end();
+    } else {
+      // Restore the controller completely on the next open. While closed,
+      // detach TX from the peripheral and hold it recessive (carrier pull-up).
+      const uint8_t txPin[3] = {22, 1, 31};
+      pinMode(txPin[ch], INPUT);
+    }
+  }
   canRate[ch] = 0;
+  starting[ch] = false;
+  rxQueue[ch].clear();
   setLeds();
 }
 
@@ -188,10 +212,48 @@ uint32_t mcpBegin(size_t ch, uint32_t bitrate) {
 
 void serviceCanFaults() {
   if (digitalRead(CanPowerFault) == LOW && openCount()) {
-    // The six FAULT outputs share one line, so every open port is shut down.
+    // First switch every supply off; driver shutdown may involve SPI.
+    for (uint8_t pin : CanEnablePin) digitalWrite(pin, LOW);
     powerFault = true;
     stopAllCan();
+    return;
   }
+  const uint32_t buses[3] = {CAN1, CAN2, CAN3};
+  for (size_t ch = 0; ch < 6; ++ch) {
+    if (!canRate[ch] || starting[ch]) continue;
+    const uint32_t raw = ch < 3 ? FLEXCANb_ESR1(buses[ch]) : mcp[ch - 3]->errorCounters();
+    canError[ch] = raw;
+    // FlexCAN ESR1 FLT_CONF[1], MCP2518FD CiTREC.TXBO (DS20006027B).
+    if ((ch < 3 && (raw & 0x20U)) || (ch >= 3 && (raw & (1UL << 21)))) {
+      busOff[ch] = true;
+      stopCan(ch);  // explicit CAN OPEN required; never auto-restart transmission
+    }
+  }
+  if (openCount() > 2) {
+    float volts = 0;
+    const UsbPower p = usbPower(volts);
+    if (p != UsbPower::Medium && p != UsbPower::High) {
+      budgetFault = true;
+      stopAllCan();
+    }
+  }
+}
+
+// Do not enter the library's software TX queue: it has no public flush API.
+// Only this main loop submits frames; an ISR can free, but cannot occupy, a
+// mailbox between this check and write(). A full controller is reported busy.
+bool flexTryWrite(size_t ch, const CAN_message_t &frame) {
+  const uint32_t buses[3] = {CAN1, CAN2, CAN3};
+  for (uint8_t i = 0; i < FLEXCANb_MAXMB_SIZE(buses[ch]); ++i) {
+    if (FLEXCAN_get_code(FLEXCANb_MBn_CS(buses[ch], i)) == FLEXCAN_MB_CODE_TX_INACTIVE) {
+      switch (ch) {
+        case 0: return flex1.write(frame) > 0;
+        case 1: return flex2.write(frame) > 0;
+        default: return flex3.write(frame) > 0;
+      }
+    }
+  }
+  return false;
 }
 
 bool channel(const char *text, size_t &ch) {
@@ -201,7 +263,7 @@ bool channel(const char *text, size_t &ch) {
   return true;
 }
 
-void openCan(const char *chText, const char *rateText, bool force) {
+void openCan(const char *chText, const char *rateText) {
   size_t ch = 0;
   uint32_t kbps = 0;
   if (!channel(chText, ch)) {
@@ -219,33 +281,46 @@ void openCan(const char *chText, const char *rateText, bool force) {
   }
   float volts = 0;
   const UsbPower p = usbPower(volts);
-  if (!force && (p == UsbPower::Default || p == UsbPower::Unknown) && openCount() >= 2) {
+  if ((p == UsbPower::Default || p == UsbPower::Unknown) && openCount() >= 2) {
     reply("ERR usb-power-budget %s\n", usbPowerName(p));
     return;
   }
-  powerFault = false;
-  canError[ch] = 0;
-  digitalWrite(CanEnablePin[ch], HIGH);
-  delay(25);  // isolated converter, LDO and ISO1042 start-up
-  if (digitalRead(CanPowerFault) == LOW) {
-    powerOff(ch);
-    powerFault = true;
-    setLeds();
-    reply("ERR can-power-fault\n");
+  if (usbStalled) {
+    reply("ERR usb-stalled-reconnect\n");
     return;
   }
+  canError[ch] = 0;
+  busOff[ch] = false;
+  rxQueue[ch].clear();
+  txQueued[ch] = rxReceived[ch] = rxDropped[ch] = 0;
+  rxOverrun[ch] = rxUnsupported[ch] = 0;
   const uint32_t bitrate = kbps * 1000;
   if (ch < 3) {
     flexBegin(ch, bitrate);
   } else {
     const uint32_t code = mcpBegin(ch, bitrate);
     if (code) {
-      powerOff(ch);
+      mcp[ch - 3]->end();
       reply("ERR can-init 0x%lX\n", static_cast<unsigned long>(code));
       return;
     }
   }
+  // Initialize the CAN TX pin recessive before enabling the isolated supply.
   canRate[ch] = kbps;
+  starting[ch] = true;
+  powerFault = false;
+  budgetFault = false;
+  digitalWrite(CanEnablePin[ch], HIGH);
+  for (unsigned i = 0; i < 25; ++i) {
+    delay(1);
+    serviceCanFaults();
+    if (!canRate[ch] || !Serial) {
+      stopAllCan();
+      reply("ERR can-startup\n");
+      return;
+    }
+  }
+  starting[ch] = false;
   setLeds();
   reply("OK CAN%u %lu ACTIVE\n", static_cast<unsigned>(ch + 1), static_cast<unsigned long>(kbps));
 }
@@ -273,11 +348,7 @@ void sendCan(const char *chText, const char *format, const char *identifier, con
     m.flags.extended = extended;
     m.len = static_cast<uint8_t>(length);
     memcpy(m.buf, data, length);
-    switch (ch) {
-      case 0: ok = flex1.write(m) > 0; break;
-      case 1: ok = flex2.write(m) > 0; break;
-      default: ok = flex3.write(m) > 0; break;
-    }
+    ok = flexTryWrite(ch, m);
   } else {
     CANFDMessage m;
     m.id = id;
@@ -287,58 +358,68 @@ void sendCan(const char *chText, const char *format, const char *identifier, con
     memcpy(m.data, data, length);
     ok = mcp[ch - 3]->tryToSend(m);
   }
-  if (ok) reply("OK QUEUED\n");
+  if (ok) { ++txQueued[ch]; reply("OK QUEUED\n"); }
   else reply("ERR can-write\n");
+}
+
+// Drain controller/driver FIFOs every loop, independently of host polling.
+// The bounded application queues drop newest frames when full and count it.
+void serviceCanReceive() {
+  for (size_t ch = 0; ch < 6; ++ch) {
+    if (!canRate[ch]) continue;
+    for (unsigned n = 0; n < 16; ++n) {
+      Frame frame;
+      if (ch < 3) {
+        CAN_message_t m;
+        int got = ch == 0 ? flex1.read(m) : ch == 1 ? flex2.read(m) : flex3.read(m);
+        if (!got) break;
+        if (m.flags.overrun) ++rxOverrun[ch];
+        if (m.flags.remote || m.len > 8) { ++rxUnsupported[ch]; continue; }
+        frame.id = m.id;
+        frame.extended = m.flags.extended;
+        frame.len = m.len;
+        memcpy(frame.data, m.buf, m.len);
+      } else {
+        CANFDMessage m;
+        if (!mcp[ch - 3]->receive(m)) break;
+        if (m.type != CANFDMessage::CAN_DATA || m.len > 8) {
+          ++rxUnsupported[ch];
+          continue;
+        }
+        frame.id = m.id;
+        frame.extended = m.ext;
+        frame.len = m.len;
+        memcpy(frame.data, m.data, m.len);
+      }
+      ++rxReceived[ch];
+      if (!rxQueue[ch].push(frame)) ++rxDropped[ch];
+    }
+  }
 }
 
 void receiveCan(const char *chText) {
   size_t ch = 0;
-  if (!channel(chText, ch)) {
-    reply("ERR can-channel\n");
-    return;
-  }
-  if (!canRate[ch]) {
-    reply("ERR can-closed\n");
-    return;
-  }
-  bool got = false;
-  bool extended = false;
-  uint32_t id = 0;
-  uint8_t len = 0;
-  uint8_t data[8];
-  if (ch < 3) {
-    CAN_message_t m;
-    int r = 0;
-    switch (ch) {
-      case 0: r = flex1.read(m); break;
-      case 1: r = flex2.read(m); break;
-      default: r = flex3.read(m); break;
-    }
-    if (r) {
-      got = true;
-      extended = m.flags.extended;
-      id = m.id;
-      len = min<uint8_t>(m.len, 8);
-      memcpy(data, m.buf, len);
-    }
-  } else {
-    CANFDMessage m;
-    if (mcp[ch - 3]->receive(m) && m.type == CANFDMessage::CAN_DATA) {
-      got = true;
-      extended = m.ext;
-      id = m.id;
-      len = min<uint8_t>(m.len, 8);
-      memcpy(data, m.data, len);
-    }
-  }
-  if (!got) {
-    reply("OK EMPTY\n");
-    return;
-  }
+  if (!channel(chText, ch)) { reply("ERR can-channel\n"); return; }
+  if (!canRate[ch]) { reply("ERR can-closed\n"); return; }
+  Frame frame;
+  if (!rxQueue[ch].pop(frame)) { reply("OK EMPTY\n"); return; }
   char hex[17];
-  toHex(data, len, hex);
-  reply("OK RX %u %c %lX %s\n", static_cast<unsigned>(ch + 1), extended ? 'X' : 'S',
-        static_cast<unsigned long>(id), len ? hex : "-");
+  toHex(frame.data, frame.len, hex);
+  reply("OK RX %u %c %lX %s\n", static_cast<unsigned>(ch + 1), frame.extended ? 'X' : 'S',
+        static_cast<unsigned long>(frame.id), frame.len ? hex : "-");
+}
+
+void canStats(const char *chText) {
+  size_t ch = 0;
+  if (!channel(chText, ch)) { reply("ERR can-channel\n"); return; }
+  const unsigned hwOverflow = ch >= 3 && canRate[ch]
+      ? mcp[ch - 3]->hardwareReceiveBufferOverflowCount() : 0;
+  reply("OK STATS %u TXQ=%lu RX=%lu DROP=%lu QUEUE=%u OVERRUN=%lu HWOVF=%u UNSUP=%lu BUSOFF=%u RAW=0x%lX\n",
+        static_cast<unsigned>(ch + 1), static_cast<unsigned long>(txQueued[ch]),
+        static_cast<unsigned long>(rxReceived[ch]), static_cast<unsigned long>(rxDropped[ch]),
+        static_cast<unsigned>(rxQueue[ch].size()), static_cast<unsigned long>(rxOverrun[ch]),
+        hwOverflow, static_cast<unsigned long>(rxUnsupported[ch]), busOff[ch] ? 1U : 0U,
+        static_cast<unsigned long>(canError[ch]));
 }
 
 // ---- isoSPI ----
@@ -354,6 +435,7 @@ void isoTransfer(const char *portText, const char *rateText, const char *wakeTex
     reply("ERR iso-arguments\n");
     return;
   }
+  bmsValid[port] = false;
   const uint8_t cs = IsoCs[port];
   SPI.beginTransaction(SPISettings(rate, MSBFIRST, SPI_MODE0));
   for (uint32_t i = 0; i < wakes; ++i) {
@@ -362,6 +444,13 @@ void isoTransfer(const char *portText, const char *rateText, const char *wakeTex
     delayMicroseconds(30);
     digitalWriteFast(cs, HIGH);
     delayMicroseconds(1000);
+    serviceCanFaults();
+    if (!Serial) {
+      digitalWriteFast(cs, HIGH);
+      SPI.endTransaction();
+      stopAllCan();
+      return;
+    }
   }
   digitalWriteFast(cs, LOW);
   delayMicroseconds(30);
@@ -374,6 +463,115 @@ void isoTransfer(const char *portText, const char *rateText, const char *wakeTex
   reply("OK ISO %u %s\n", static_cast<unsigned>(port + 1), hex);
 }
 
+// Read-only enumeration. Wake and data transfers remain at 1 MHz until
+// the physical chain/cable is qualified. No configuration/balancing writes.
+bool bmsReadWire(size_t port, uint16_t command, uint8_t *data, size_t size, bool wake) {
+  const uint8_t cs = IsoCs[port];
+  SPI.beginTransaction(SPISettings(1000000, MSBFIRST, SPI_MODE0));
+  if (wake) {
+    // Wake propagation depends on chain topology: one pulse per possible IC.
+    for (size_t i = 0; i <= adapter::MaxChain; ++i) {
+      digitalWrite(cs, LOW); delayMicroseconds(30);
+      digitalWrite(cs, HIGH); delayMicroseconds(1000);
+      serviceCanFaults();
+      serviceCanReceive();
+      if (!Serial) { SPI.endTransaction(); stopAllCan(); return false; }
+    }
+  }
+  const uint8_t cmd[2] = {static_cast<uint8_t>(command >> 8), static_cast<uint8_t>(command)};
+  const uint16_t pec = adapter::pec15(cmd, 2);
+  digitalWrite(cs, LOW); delayMicroseconds(30);
+  SPI.transfer(cmd[0]); SPI.transfer(cmd[1]);
+  SPI.transfer(static_cast<uint8_t>(pec >> 8)); SPI.transfer(static_cast<uint8_t>(pec));
+  for (size_t i = 0; i < size; ++i) data[i] = SPI.transfer(0xFF);
+  delayMicroseconds(2); digitalWrite(cs, HIGH);
+  SPI.endTransaction();
+  serviceCanFaults();
+  serviceCanReceive();
+  return static_cast<bool>(Serial);
+}
+
+const char *familyName(adapter::BmsFamily family) {
+  return family == adapter::BmsFamily::Adbms1818 ? "ADBMS1818" : "ADBMS6830B";
+}
+
+int probeBms(size_t port, adapter::BmsFamily family) {
+  const uint16_t command = family == adapter::BmsFamily::Adbms1818 ? 0x0002 : 0x002C;
+  uint8_t data[adapter::ProbeBytes];
+  int previous = -1;
+  for (unsigned repeat = 0; repeat < 3; ++repeat) {
+    if (!bmsReadWire(port, command, data, sizeof(data), true)) return -4;
+    const int count = adapter::countBmsBlocks(family, data);
+    if (count <= 0) return count;
+    if (repeat && count != previous) return -5;
+    previous = count;
+  }
+  return previous;
+}
+
+void bmsScan(const char *portText, const char *familyText) {
+  size_t port = 0;
+  if (!channel(portText, port)) { reply("ERR iso-port\n"); return; }
+  adapter::BmsFamily family;
+  // AUTO only identifies the verified 6830B SID. Never guess that a failed
+  // SID read is an 1818, or try undocumented commands for restricted parts.
+  if (!strcmp(familyText, "ADBMS1818")) family = adapter::BmsFamily::Adbms1818;
+  else if (!strcmp(familyText, "ADBMS6830B") || !strcmp(familyText, "AUTO"))
+    family = adapter::BmsFamily::Adbms6830b;
+  else { reply("ERR bms-family-unsupported\n"); return; }
+  bmsValid[port] = false;
+  const int count = probeBms(port, family);
+  if (count <= 0) { reply("ERR bms-probe %d\n", count); return; }
+  if (bmsCount[port] && (bmsCount[port] != static_cast<size_t>(count) || bmsFamily[port] != family)) {
+    reply("ERR bms-topology-changed OLD=%u NEW=%u RESET-REQUIRED\n",
+          static_cast<unsigned>(bmsCount[port]), static_cast<unsigned>(count));
+    return;
+  }
+  bmsFamily[port] = family;
+  bmsCount[port] = count;
+  bmsValid[port] = true;
+  reply("OK BMS %u PROFILE=%s COUNT=%u CELLS_PER_IC=%u ID=%s\n",
+        static_cast<unsigned>(port + 1), familyName(family), static_cast<unsigned>(count),
+        family == adapter::BmsFamily::Adbms1818 ? 18U : 16U,
+        family == adapter::BmsFamily::Adbms1818 ? "USER-SELECTED" : "SID-VERIFIED");
+}
+
+void bmsGroup(const char *portText, const char *groupText) {
+  size_t port = 0;
+  if (!channel(portText, port)) { reply("ERR iso-port\n"); return; }
+  if (!bmsValid[port]) { reply("ERR bms-scan-required\n"); return; }
+  if (strlen(groupText) != 1 || *groupText < 'A' || *groupText > 'F') {
+    reply("ERR bms-group\n"); return;
+  }
+  // Verify the entire reachable chain before returning any register data.
+  const int count = probeBms(port, bmsFamily[port]);
+  if (count != static_cast<int>(bmsCount[port])) {
+    bmsValid[port] = false;
+    reply("ERR bms-chain-changed-or-unreadable\n"); return;
+  }
+  constexpr uint16_t commands[6] = {0x0004, 0x0006, 0x0008, 0x000A, 0x0009, 0x000B};
+  uint8_t data[adapter::ProbeBytes];
+  const size_t size = (bmsCount[port] + 1) * 8;
+  if (!bmsReadWire(port, commands[*groupText - 'A'], data, size, false)) {
+    bmsValid[port] = false; return;
+  }
+  for (size_t i = 0; i < bmsCount[port]; ++i) {
+    if (!adapter::validBmsBlock(bmsFamily[port], data + i * 8)) {
+      bmsValid[port] = false; reply("ERR bms-pec IC=%u\n", static_cast<unsigned>(i + 1)); return;
+    }
+  }
+  // One sentinel block detects an added device. Do not silently truncate.
+  for (size_t i = bmsCount[port] * 8; i < size; ++i) {
+    if (data[i] != 0xFF) {
+      bmsValid[port] = false; reply("ERR bms-chain-changed-or-unreadable\n"); return;
+    }
+  }
+  char hex[2 * adapter::ProbeBytes + 1];
+  toHex(data, bmsCount[port] * 8, hex);
+  reply("OK BMSREG %u GROUP=%s COUNT=%u RAW=%s\n", static_cast<unsigned>(port + 1), groupText,
+        static_cast<unsigned>(bmsCount[port]), hex);
+}
+
 void status() {
   float volts = 0;
   const UsbPower p = usbPower(volts);
@@ -382,8 +580,9 @@ void status() {
            static_cast<unsigned long>(canRate[0]), static_cast<unsigned long>(canRate[1]),
            static_cast<unsigned long>(canRate[2]), static_cast<unsigned long>(canRate[3]),
            static_cast<unsigned long>(canRate[4]), static_cast<unsigned long>(canRate[5]));
-  reply("OK STATUS CAN=%s FAULT=%d USB=%s CC=%.2fV\n", rates, powerFault ? 1 : 0,
-        usbPowerName(p), static_cast<double>(volts));
+  reply("OK STATUS CAN=%s FAULT=%d USB=%s CC=%.2fV STALL=%u BUDGET=%u\n", rates,
+        powerFault ? 1 : 0, usbPowerName(p), static_cast<double>(volts), usbStalled ? 1U : 0U,
+        budgetFault ? 1U : 0U);
 }
 
 // ---- Board identity ----
@@ -392,13 +591,19 @@ void status() {
 constexpr int LabelAddress = 0;
 constexpr size_t LabelSize = 24;   // magic byte + up to 22 characters + NUL
 
+bool labelChar(char c) {
+  return (c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') ||
+         (c >= 'a' && c <= 'z') || c == '-' || c == '_';
+}
+
 void readLabel(char *label) {
   label[0] = '\0';
   if (EEPROM.read(LabelAddress) != 0xA5) return;
   for (size_t i = 0; i < LabelSize - 2; ++i) {
     const char c = static_cast<char>(EEPROM.read(LabelAddress + 1 + i));
+    if (!c) { label[i] = '\0'; return; }
+    if (!labelChar(c)) { label[0] = '\0'; return; }
     label[i] = c;
-    if (!c) return;
   }
   label[LabelSize - 2] = '\0';
 }
@@ -418,13 +623,14 @@ void setLabel(const char *text) {
   }
   for (size_t i = 0; i < length; ++i) {
     const char c = text[i];
-    if (!((c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || c == '-' || c == '_')) {
+    if (!labelChar(c)) {
       reply("ERR label-chars\n");
       return;
     }
   }
-  EEPROM.update(LabelAddress, 0xA5);
+  EEPROM.update(LabelAddress, 0);  // invalidate until the whole label is stored
   for (size_t i = 0; i <= length; ++i) EEPROM.update(LabelAddress + 1 + i, i < length ? text[i] : 0);
+  EEPROM.update(LabelAddress, 0xA5);
   identity();
 }
 
@@ -445,7 +651,9 @@ void runCommand(char *line) {
   }
   if (!count) return;
 
-  if (count == 1 && matches(token[0], "PING")) {
+  if (count == 1 && matches(token[0], "VERSION")) {
+    reply("OK VERSION 0.2.0 PROTOCOL=1 BOARD=T41-R0D\n");
+  } else if (count == 1 && matches(token[0], "PING")) {
     reply("OK CAN6-ISOSPI6 1\n");
   } else if (count == 1 && matches(token[0], "ID")) {
     identity();
@@ -456,9 +664,10 @@ void runCommand(char *line) {
           "CH5=MCP2518FD,ISO5 CH6=MCP2518FD,ISO6\n");
   } else if (count == 1 && matches(token[0], "STATUS")) {
     status();
-  } else if ((count == 4 || (count == 5 && matches(token[4], "FORCE"))) && matches(token[0], "CAN") &&
-             matches(token[1], "OPEN")) {
-    openCan(token[2], token[3], count == 5);
+  } else if (count == 4 && matches(token[0], "CAN") && matches(token[1], "OPEN")) {
+    openCan(token[2], token[3]);
+  } else if (count == 3 && matches(token[0], "CAN") && matches(token[1], "STATS")) {
+    canStats(token[2]);
   } else if (count == 3 && matches(token[0], "CAN") && matches(token[1], "CLOSE")) {
     size_t ch = 0;
     if (matches(token[2], "ALL")) {
@@ -474,6 +683,17 @@ void runCommand(char *line) {
     receiveCan(token[2]);
   } else if (count == 6 && matches(token[0], "CAN") && matches(token[1], "TX")) {
     sendCan(token[2], token[3], token[4], token[5]);
+  } else if (count == 4 && matches(token[0], "BMS") && matches(token[1], "SCAN")) {
+    bmsScan(token[2], token[3]);
+  } else if (count == 4 && matches(token[0], "BMS") && matches(token[1], "GROUP")) {
+    bmsGroup(token[2], token[3]);
+  } else if (count == 3 && matches(token[0], "BMS") && matches(token[1], "RESET")) {
+    size_t port = 0;
+    if (!channel(token[2], port)) { reply("ERR iso-port\n"); return; }
+    bmsCount[port] = 0;
+    bmsValid[port] = false;
+    bmsFamily[port] = adapter::BmsFamily::None;
+    reply("OK BMS RESET\n");
   } else if (count == 6 && matches(token[0], "ISO") && matches(token[1], "XFER")) {
     isoTransfer(token[2], token[3], token[4], token[5]);
   } else {
@@ -489,11 +709,16 @@ void serialService() {
       while (Serial.available()) Serial.read();
       requestSize = 0;
       discardLine = false;
+      responseSize = responseOffset = 0;
+      for (bool &valid : bmsValid) valid = false;
+      usbStalled = false;
+      setLeds();
       sessionOpen = false;
     }
     return;
   }
   sessionOpen = true;
+  if (responseSize) return;
   for (unsigned i = 0; i < 64 && Serial.available(); ++i) {
     const int c = Serial.read();
     if (c < 0) return;
@@ -505,10 +730,28 @@ void serialService() {
       }
       requestSize = 0;
       discardLine = false;
+      if (responseSize) return;
     } else if (!discardLine) {
       if ((c != '\t' && (c < 32 || c > 126)) || requestSize >= sizeof(request) - 1) discardLine = true;
       else request[requestSize++] = static_cast<char>(c);
     }
+  }
+}
+
+void serviceUsbTransmit() {
+  if (!responseSize || !Serial) return;
+  const int room = Serial.availableForWrite();
+  if (room > 0) {
+    const size_t remaining = responseSize - responseOffset;
+    const size_t count = remaining < static_cast<size_t>(room) ? remaining : room;
+    responseOffset += Serial.write(
+        reinterpret_cast<const uint8_t *>(response + responseOffset), count);
+    if (responseOffset == responseSize) responseSize = responseOffset = 0;
+  }
+  if (responseSize && static_cast<uint32_t>(millis() - responseStarted) >= ReplyTimeoutMs) {
+    stopAllCan();
+    usbStalled = true;  // require DTR low/high before another CAN OPEN
+    setLeds();
   }
 }
 
@@ -540,5 +783,7 @@ void setup() {
 
 void loop() {
   serviceCanFaults();
+  serviceCanReceive();
   serialService();
+  serviceUsbTransmit();
 }

@@ -36,7 +36,7 @@ Before final assembly, measure the D−/D+ pad positions on your Teensy against 
 
 ### 3.1  Requirements
 
-- [Teensyduino](https://www.pjrc.com/teensy/td_download.html) (board package 1.59 or newer)
+- [Teensyduino](https://www.pjrc.com/teensy/td_download.html) (board package 1.62.0)
 - **ACAN2517FD** library (Arduino Library Manager or [GitHub](https://github.com/pierremolinaro/acan2517FD))
 - A data-capable USB-C cable
 
@@ -53,11 +53,11 @@ Before final assembly, measure the D−/D+ pad positions on your Teensy against 
 
 ```sh
 # Install Teensy board package
-arduino-cli core install teensy:avr \
+arduino-cli core install teensy:avr@1.62.0 \
   --additional-urls https://www.pjrc.com/teensy/package_teensy_index.json
 
 # Install the MCP2518FD library
-arduino-cli lib install ACAN2517FD
+arduino-cli lib install ACAN2517FD@2.1.16
 
 # Compile
 arduino-cli compile --fqbn teensy:avr:teensy41:usb=serial \
@@ -111,7 +111,7 @@ The carrier draws power from USB-C VBUS (5 V). Each CAN port consumes roughly 11
 | USB-C 1.5 A | Up to 6 CAN ports |
 | USB-C 3.0 A | Up to 6 CAN ports |
 
-The firmware reads the USB-C CC pins to detect the source's current advertisement and blocks additional ports when the budget is exceeded. Append `FORCE` to `CAN OPEN` to override.
+The firmware reads the USB-C CC pins to detect the source's current advertisement and blocks additional ports when the budget is exceeded. There is no override. The limit is an estimate and has not been measured on a real board.
 
 ## 5  USB serial command reference
 
@@ -140,7 +140,7 @@ CAN OPEN <channel> <bitrate>
 
 Example: `CAN OPEN 1 500` → `OK CAN1 500 ACTIVE`
 
-The isolated power supply is switched on and the transceiver starts. Add `FORCE` at the end to ignore the USB power budget check.
+The isolated power supply is switched on and the transceiver starts. The `FORCE` form is rejected. The controller is initialized before its transceiver supply is enabled.
 
 **Send a CAN frame:**
 
@@ -150,7 +150,7 @@ CAN TX <channel> <format> <id> <data>
 
 - `format`: `S` (standard 11-bit) or `X` (extended 29-bit)
 - `id`: hex, up to 7FF (standard) or 1FFFFFFF (extended)
-- `data`: hex bytes (up to 8 bytes), or `-` for a remote/empty frame
+- `data`: hex bytes (up to 8 bytes), or `-` for a zero-length data frame (not a remote frame)
 
 Examples:
 
@@ -190,7 +190,7 @@ ISO XFER <port> <clock> <wakes> <hex_bytes>
 - `port`: 1–6
 - `clock`: SPI clock in Hz — 100000, 500000, 1000000 or 2000000
 - `wakes`: number of wake-up pulses to send first (0–32)
-- `hex_bytes`: 1–64 bytes as a hex string
+- `hex_bytes`: 1–268 bytes as a hex string
 
 Example — read ADBMS1818 cell register group A from a single device on port 5:
 
@@ -219,7 +219,7 @@ Send `MAP` at the serial port to confirm this on a live adapter.
 
 ### 6.1  Identifying multiple adapters
 
-Each Teensy 4.1 has a factory-programmed unique 64-bit ID (OCOTP MAC fuses). Use `ID` to read it. The same ID appears as the USB serial number, so the operating system assigns the same port name across reboots.
+Use `ID` to read the identifier derived from the Teensy OCOTP MAC fuses. The stock core derives its USB serial string separately; it is not the same textual identifier. Serial port names are operating-system-dependent. Match an adapter by its reported ID and optional label rather than assuming a fixed port name.
 
 To assign a human-readable name:
 
@@ -306,7 +306,7 @@ The board has 13 test points (1.5 mm pads) accessible with a scope or multimeter
 | Symptom | Cause | Fix |
 |---|---|---|
 | No USB enumeration | VIN–VUSB pads cut; pogo pin misalignment or tilt | Bridge the Teensy VIN–VUSB pads; check J4/J5 alignment and that both pins stand upright |
-| `ERR usb-power-budget` | Default USB source, >2 ports open | Use a 1.5 A or 3 A USB-C source, or add `FORCE` |
+| `ERR usb-power-budget` | Default USB source, >2 ports open | Use a 1.5 A or 3 A USB-C source, or close unused ports |
 | `ERR can-power-fault` | Short or overcurrent on the isolated supply | Check CAN wiring; the TPS2553 current limit is ~200 mA |
 | `ERR can-init 0x…` | MCP2518FD failed to start | Check SPI1 connections; the error code is from the ACAN2517FD library |
 | ERR LED stays on | Supply fault latched | Close all ports, fix the cause, then reopen |
@@ -320,3 +320,7 @@ The board has 13 test points (1.5 mm pads) accessible with a scope or multimeter
 - The CAN isolation is intended for low-voltage CAN networks.
 - The isoSPI transformer working voltage is rated 1 kV DC (basic insulation). Do not rely on this for safety isolation.
 - Always verify the CAN bus termination (120 Ω on both ends) before connecting the adapter to a live bus.
+
+## Firmware 0.2.0 additions
+
+`VERSION`, `CAN STATS`, `BMS SCAN`, `BMS GROUP` and `BMS RESET` are described in the [firmware reference](../firmware/README.md#variable-adbms-chain-support). Chain scanning supports two public protocols, ADBMS1818 and ADBMS6830B. All other monitors work through `ISO XFER`.
