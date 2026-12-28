@@ -1,6 +1,6 @@
 # Decisions and unresolved release conditions
 
-Updated 2026-11-24. The planning decisions below precede the [R0A prototype implementation](r0a.md); [R0E](r0e.md) is the current Nano R4 revision and [T41-R0D](t41-r0d.md) the current Teensy revision. The Teensy 4.1 adapter decisions are listed at the end.
+Updated 2026-12-28. The planning decisions below precede the [R0A prototype implementation](r0a.md); [V3](v3.md) is the current Nano R4 revision and [T41-R0D](t41-r0d.md) the current Teensy revision. The Teensy 4.1 adapter decisions are listed at the end.
 
 ## Recorded decisions
 

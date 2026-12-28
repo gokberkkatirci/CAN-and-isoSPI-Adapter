@@ -1,6 +1,6 @@
 # Component selection and sourcing
 
-This page covers the current revisions: the **Nano R4 adapter R0E** and the **Teensy 4.1 adapter T41-R0D** (same parts as T41-R0C except the isoSPI terminals). Every JLCPCB part on both BOMs was checked on its JLCPCB part page on **2026-11-24**. The quantities are availability snapshots, not reservations. Recheck stock when you order. Technical ratings come from the manufacturer datasheets, not from marketplace descriptions. The Nano R0E BOM was rechecked for a 10-board order on **2026-11-30**.
+This page covers the current revisions: the **Nano R4 adapter V3** (same parts as V2, which differs from R0E only in the isoSPI terminals) and the **Teensy 4.1 adapter T41-R0D** (same parts as T41-R0C except the isoSPI terminals). Every JLCPCB part on both BOMs was checked on its JLCPCB part page on **2026-11-24**, and the Nano parts again on **2026-12-23**. The quantities are availability snapshots, not reservations. Recheck stock when you order. Technical ratings come from the manufacturer datasheets, not from marketplace descriptions. The Nano R0E BOM was rechecked for a 10-board order on **2026-11-30**.
 
 ## Nano V2 stock check 2026-12-23
 

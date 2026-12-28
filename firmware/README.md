@@ -4,7 +4,7 @@ Two USB-serial bridge sketches: [Nano R4 adapter](#nano-r4-adapter) and [Teensy 
 
 ## Nano R4 adapter
 
-The sketch in [CanIsoSpiAdapter](CanIsoSpiAdapter/CanIsoSpiAdapter.ino) exposes Classical CAN and raw isoSPI transfers over the Nano R4's native USB serial port. It is intended for bench bring-up on R0A to R0E. It uses the Arduino UNO R4 core's bundled CAN and SPI libraries.
+The sketch in [CanIsoSpiAdapter](CanIsoSpiAdapter/CanIsoSpiAdapter.ino) exposes Classical CAN and raw isoSPI transfers over the Nano R4's native USB serial port. It is intended for bench bring-up on R0A to R0E; V2 and V3 use the same pins. It uses the Arduino UNO R4 core's bundled CAN and SPI libraries.
 
 To flash a board and connect it step by step, see the [Nano R4 user manual](../docs/user-manual-nano-r4.md). For CAN in depth (protocol, timing, limits, error codes, bus safety, Python reference), see the [CAN guide](../docs/can-guide.md). [tools](tools/) has a read-only board check and a receive-only CAN listener.
 
