@@ -1,0 +1,19 @@
+(version 1)
+# Copper spacing guard for the two floating isoSPI cable nets.
+# PCB surface creepage, pins, enclosure and material still require review.
+(rule "isoSPI MAIN copper separation"
+  (constraint clearance (min 8mm))
+  (condition "((A.NetName == '/MAIN_P' || A.NetName == '/MAIN_N' || A.NetName == 'unconnected-(T1-SEC_CT-Pad6)') && B.NetName != '/MAIN_P' && B.NetName != '/MAIN_N' && B.NetName != 'unconnected-(T1-SEC_CT-Pad6)') || ((B.NetName == '/MAIN_P' || B.NetName == '/MAIN_N' || B.NetName == 'unconnected-(T1-SEC_CT-Pad6)') && A.NetName != '/MAIN_P' && A.NetName != '/MAIN_N' && A.NetName != 'unconnected-(T1-SEC_CT-Pad6)')"))
+(rule "isoSPI AUX copper separation"
+  (constraint clearance (min 8mm))
+  (condition "((A.NetName == '/AUX_P' || A.NetName == '/AUX_N' || A.NetName == 'unconnected-(T2-SEC_CT-Pad6)') && B.NetName != '/AUX_P' && B.NetName != '/AUX_N' && B.NetName != 'unconnected-(T2-SEC_CT-Pad6)') || ((B.NetName == '/AUX_P' || B.NetName == '/AUX_N' || B.NetName == 'unconnected-(T2-SEC_CT-Pad6)') && A.NetName != '/AUX_P' && A.NetName != '/AUX_N' && A.NetName != 'unconnected-(T2-SEC_CT-Pad6)')"))
+# CAN barrier: the net class CAN_ISO holds every net on the isolated CAN side.
+# 7.25 mm is the gap between the pad rows of U2 (SOIC-16W), the narrowest point.
+(rule "CAN isolation barrier"
+  (constraint clearance (min 7.2mm))
+  (condition "A.hasNetclass('CAN_ISO') && !B.hasNetclass('CAN_ISO')"))
+# Keep vias beside SMD pads, never on them, also when both are on the same net,
+# so that solder cannot run into the hole and solder mask remains in between.
+(rule "via beside SMD pad"
+  (constraint physical_clearance (min 0.25mm))
+  (condition "A.Type == 'Via' && B.Type == 'Pad' && B.Pad_Type == 'SMD'"))

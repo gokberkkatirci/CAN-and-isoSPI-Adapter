@@ -14,7 +14,7 @@ Please see the CERN-OHL-P v2 for applicable conditions.
 Two parts have their own license:
 
 - firmware/ is licensed under the MIT License (firmware/LICENSE).
-- hardware/kicad-V2/Carrier.pretty/TestPoint_Pad_D1.5mm_SilkGap.kicad_mod is a
-  modified KiCad library footprint. It stays under the KiCad library license:
+- TestPoint_Pad_D1.5mm_SilkGap.kicad_mod in hardware/kicad-V2/Carrier.pretty
+  and hardware/kicad-V3/Carrier.pretty is a modified KiCad library footprint. It stays under the KiCad library license:
   CC BY-SA 4.0 with the KiCad exception for designs
   (https://www.kicad.org/libraries/license/).

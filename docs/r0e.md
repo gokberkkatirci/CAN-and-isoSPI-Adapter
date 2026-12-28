@@ -1,6 +1,6 @@
 # R0E notes (Nano R4 adapter)
 
-> **Superseded by [V2](v2.md).** R0E drives the HM1238NLTP centre taps (pins 1 and 6) instead of the winding ends, so isoSPI does not work without rework. Found on the bench on 2026-12-21.
+> **Superseded by [V2](v2.md) and [V3](v3.md).** R0E drives the HM1238NLTP centre taps (pins 1 and 6) instead of the winding ends, so isoSPI does not work without rework. Found on the bench on 2026-12-21.
 
 R0E keeps the R0D schematic, outline and most of its copper. On 2026-11-24, JLCPCB no longer stocked three R0D parts, so R0E replaces them with stocked parts. The reasons for each part choice and the full stock list are in [components](components.md#changes-for-stock-r0e-t41-r0c).
 

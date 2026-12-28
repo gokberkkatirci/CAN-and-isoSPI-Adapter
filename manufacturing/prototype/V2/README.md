@@ -1,6 +1,8 @@
 # Nano R4 adapter V2 manufacturing files (JLCPCB)
 
-**Status: lab prototype, ready to order; no V2 board built yet.** V2 is R0E with the isoSPI transformer wiring fixed and the traces curved ([V2 notes](../../../docs/v2.md)). Order V2, not R0E: R0E boards need rework before isoSPI works.
+> **The current layout is [V3](../V3/README.md)**, with the same circuit and parts.
+
+**Status: lab prototype; no V2 board built yet.** V2 is R0E with the isoSPI transformer wiring fixed and the traces curved ([V2 notes](../../../docs/v2.md)). Do not order R0E: R0E boards need rework before isoSPI works.
 
 | File | Contents |
 |---|---|

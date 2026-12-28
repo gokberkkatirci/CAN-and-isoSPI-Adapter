@@ -1,0 +1,35 @@
+board 93.5 x 46.0 mm, 4301 mm2
+ok   isolation AUX-MAIN, F.Cu                          8.27 mm   at least 8.00   T2.6 / T1.4
+ok   isolation AUX-USB, F.Cu                           8.30 mm   at least 8.00   T2.4 / /USB_GND pour
+ok   isolation CAN-USB, F.Cu                           7.25 mm   at least 7.20   U2.9 / U2.8
+ok   isolation MAIN-USB, F.Cu                          8.30 mm   at least 8.00   T1.4 / /USB_GND pour
+ok   isolation AUX-MAIN, In1.Cu                        8.72 mm   at least 8.00   J5.2 / J4.1
+ok   isolation AUX-USB, In1.Cu                        14.35 mm   at least 8.00   J5.1 / /USB_GND pour
+ok   isolation CAN-USB, In1.Cu                         8.60 mm   at least 7.20   /CAN_GND pour / /USB_GND pour
+ok   isolation MAIN-USB, In1.Cu                       14.35 mm   at least 8.00   J4.1 / /USB_GND pour
+ok   isolation AUX-MAIN, In2.Cu                        8.72 mm   at least 8.00   J5.2 / J4.1
+ok   isolation AUX-USB, In2.Cu                        14.35 mm   at least 8.00   J5.1 / /USB_5V pour
+ok   isolation CAN-USB, In2.Cu                         8.60 mm   at least 7.20   /CAN_5V pour / /USB_5V pour
+ok   isolation MAIN-USB, In2.Cu                       14.35 mm   at least 8.00   J4.1 / /USB_5V pour
+ok   isolation AUX-MAIN, B.Cu                          8.72 mm   at least 8.00   J5.2 / J4.1
+ok   isolation AUX-USB, B.Cu                          14.35 mm   at least 8.00   J5.1 / /USB_GND pour
+ok   isolation CAN-USB, B.Cu                           8.60 mm   at least 7.20   /CAN_GND pour / /USB_GND pour
+ok   isolation MAIN-USB, B.Cu                         14.35 mm   at least 8.00   J4.1 / /USB_GND pour
+ok   via copper to SMD pad                             0.26 mm   at least 0.25   /CS_MAIN via / C2.2
+     vias overlapping an SMD pad: 0, closer than 0.25 mm: 0
+ok   capacitor pad to board edge                       7.05 mm   at least 6.50   C11.2
+     U1.6   /USB_5V          nearest capacitor C2.1    1.30 mm
+     U1.30  /USB_5V          nearest capacitor C1.1    0.75 mm
+     U1.12  /USB_5V          nearest capacitor C3.1    0.75 mm
+     U1.13  /USB_5V          nearest capacitor C3.1    0.75 mm
+     U1.20  /USB_5V          nearest capacitor C4.1    0.75 mm
+     U1.21  /USB_5V          nearest capacitor C4.1    0.75 mm
+     U2.1   /USB_5V          nearest capacitor C5.1    1.16 mm
+     U2.11  /CAN_5V          nearest capacitor C6.1    0.62 mm
+     U2.16  /CAN_5V          nearest capacitor C7.1    1.16 mm
+     U3.1   /USB_5V          nearest capacitor C8.1    0.55 mm
+     U4.2   /CAN_PWR_EN_5V   nearest capacitor C10.1   0.65 mm
+     U5.1   /CAN_5V          nearest capacitor C13.1   0.97 mm
+     U5.8   /CAN_RECT        nearest capacitor C12.1   0.97 mm
+ok   circuit: 51 footprints, 201 pads; references, footprints, part fields, pads and nets identical to kicad-V2
+RESULT: all within the limits

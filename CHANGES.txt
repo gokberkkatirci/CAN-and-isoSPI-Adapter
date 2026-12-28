@@ -8,3 +8,7 @@ earlier entries.
             License (firmware). Current revisions: Nano R4 adapter V2 and
             Teensy 4.1 adapter T41-R0D. Earlier changes are described in docs/
             and in the Git history.
+
+2026-12-28  Nano R4 adapter V3: new board outline (93.5 x 46 mm), placement,
+            routing and planes. Circuit and parts as V2. Not built yet. See
+            docs/v3.md.

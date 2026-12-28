@@ -1,0 +1,39 @@
+Copper resistance between pads, milliohm (20 C)
+  path                                                             V2       V3
+  USB 5 V: Nano pin J1.12 to isoSPI bridge U1                     3.9      3.3
+  USB 5 V: Nano pin J1.12 to CAN supply switch U3                 5.0      4.9
+  USB GND: bridge U1 pad to Nano pins J1.14 + J2.12              18.6      0.7
+  USB GND: driver U4 to Nano pins J1.14 + J2.12                   3.0      1.5
+  switched 5 V: U3 to transformer centre tap T3                  27.4     13.5
+  CAN 5 V: regulator U5 to transceiver U2                        55.9      6.6
+  CAN GND: transceiver U2 to transformer centre tap T3           58.1      1.8
+
+isoSPI, one data pulse at the far end of a 2 m, 100 ohm pair
+  board  port   trace IP / IM (mm)   peak + / - (V)     skew IP-IM (ps)
+  V2     MAIN     26.7 / 25.3        +0.988 / -0.996          7
+  V2     AUX      21.9 / 17.1        +0.988 / -0.996         14
+  V3     MAIN     14.6 / 12.2        +0.988 / -0.996         13
+  V3     AUX      21.0 / 23.7        +0.988 / -0.996         15
+
+Isolated CAN supply, SN6505B push-pull, 74.5 mA (bus dominant all the time, LED on)
+  board  USB 5 V   regulator input   ISO1042 VCC2 (minimum 4.5 V)
+  V2     5.00 V      5.140 V          4.913 V
+  V2     4.75 V      4.859 V          4.632 V
+  V3     5.00 V      5.147 V          4.923 V
+  V3     4.75 V      4.864 V          4.641 V
+
+SPI clock at the bridge pin, 5 V logic, 50 ohm driver, 3 ns edge
+  board  trace (mm)   vias   highest (V)   lowest (V)
+  V2         67.4      5        5.16       -0.16
+  V3         49.3      2        5.06       -0.06
+
+Supply dip at the bridge pins, 50 mA step in 2 ns
+  board  pin           capacitor (mm)   dip (mV)
+  V2     U1.12 VDD          5.15         133.4
+  V2     U1.21 VP2          3.65         115.9
+  V2     U1.6  VDDS         2.65         102.7
+  V2     U1.30 VDDS2        4.98         131.6
+  V3     U1.12 VDD          0.75          73.5
+  V3     U1.21 VP2          0.75          73.5
+  V3     U1.6  VDDS         1.30          82.2
+  V3     U1.30 VDDS2        0.75          73.5

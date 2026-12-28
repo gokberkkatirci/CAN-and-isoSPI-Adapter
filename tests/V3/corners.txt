@@ -1,0 +1,5 @@
+{'PCB_TRACK': 345, 'PCB_VIA': 148, 'PCB_ARC': 190}
+corners over 10 degrees: 0 bends, 0 junctions, 26 under a pad or via, 0 rounded junctions
+arcs tighter than 0.75 x trace width: 2
+  r 0.26 mm, F.Cu /CAN_PWR_EN_5V at 90.82,85.64
+  r 0.30 mm, F.Cu /CAN_5V at 65.55,88.97

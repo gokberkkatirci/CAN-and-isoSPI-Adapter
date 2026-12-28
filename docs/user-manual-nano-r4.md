@@ -1,16 +1,16 @@
 # Nano R4 adapter: user manual
 
-How to get the Nano R4 CAN/isoSPI adapter (V2, or a reworked R0E) running: flash the firmware, check it, wire it, and connect to a CAN bus or an isoSPI slave. Each step shows the commands that were used on the bench.
+How to get the Nano R4 CAN/isoSPI adapter (V2, V3 or a reworked R0E) running: flash the firmware, check it, wire it, and connect to a CAN bus or an isoSPI slave. Each step shows the commands that were used on the bench.
 
 Related pages:
 - [CAN guide](can-guide.md): everything about the CAN side in detail (protocol, timing, limits, errors, bus safety, Python reference). Start there if you write host software or let an AI agent drive the board.
 - [Host communication guideline](host-protocol.md): protocol summary for host software.
 - [Firmware README](../firmware/README.md#nano-r4-adapter): command list, LED meanings.
-- [Board overview](../README.md#nano-r4-adapter-v2): hardware, pin map, R0E notes.
+- [Board overview](../README.md#nano-r4-adapter-v3): hardware, pin map, R0E notes.
 
 ## 1  What you need
 
-- A V2 (or reworked R0E) carrier with an **Arduino Nano R4** (ABX00143) in sockets J1/J2, USB-C at the board edge.
+- A V2, V3 or reworked R0E carrier with an **Arduino Nano R4** (ABX00143) in sockets J1/J2, USB-C at the board edge.
 - A **data-capable** USB-C cable to the Nano's own USB-C port. That cable powers the board and carries the serial link.
 - On the PC:
   - **Arduino CLI** or **Arduino IDE** with the board package **Arduino UNO R4 Boards 1.6.0** (`arduino:renesas_uno`), to flash the firmware;
@@ -99,7 +99,7 @@ Hold the board with the USB-C connector at the top. The back silkscreen repeats 
 - **CAN termination:** set the slide switch to **120R** only if the adapter sits at an end of the bus that has no terminator yet. On a bus that already has both end terminators, leave it off. A correctly terminated, unpowered bus measures about 60 Ω between H and L.
 - The CAN side has an isolated supply that the firmware switches on with `CAN OPEN`, and off with `CAN CLOSE`, at reset, or when the USB session ends.
 - isoSPI pairs float: never connect them to any ground. Do not connect the adapter to an energized high-voltage battery. The isoSPI wiring of such a battery can itself carry high voltage, so disconnect the battery before touching any terminal.
-- **Mounting hole H3** next to the AUX terminal takes **nylon hardware only**.
+- **Mounting holes next to the isoSPI terminals take nylon hardware only**: H2 and H3 on V3, H3 on V2 and R0E.
 
 ## 5  Connect to a CAN bus
 
@@ -145,7 +145,7 @@ Wire the slave's isoSPI port to **MAIN** (or AUX), + to + and − to −. The fi
 - `MAIN_WAKE`/`AUX_WAKE` in `STATUS` only show the adapter's own transceiver (the last port used). They do not prove a slave answered.
 - Before writing anything to a battery monitor, start with read-only commands, such as reading its serial ID or configuration.
 
-**Status:** R0E boards need a transformer rework before isoSPI works ([V2 notes](v2.md#reworking-r0e-boards)). On 2026-12-21, reworked R0E boards read isoSPI cell monitors over MAIN at 500 kHz and 1 MHz. V2 has the fix in copper but has not been built yet. See the [verification plan](../tests/verification-plan.md).
+**Status:** R0E boards need a transformer rework before isoSPI works ([V2 notes](v2.md#reworking-r0e-boards)). On 2026-12-21, reworked R0E boards read isoSPI cell monitors over MAIN at 500 kHz and 1 MHz. V2 and V3 have the fix in copper but have not been built yet. See the [verification plan](../tests/verification-plan.md).
 
 ## 8  Troubleshooting
 

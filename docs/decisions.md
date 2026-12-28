@@ -82,3 +82,14 @@ JLCPCB no longer stocked three parts, so they were replaced with stocked parts o
 | J1/J2 SSW-115-01-G-S (no JLCPCB code) → KH-2.54FH-1X15P-H8.5 | Standard 1 × 15, 2.54 mm, 8.5 mm socket; fits the Nano R4 with headers |
 | Through-hole assembly | All THT parts now in the JLCPCB BOM and CPL. Needs Standard PCBA; check THT orientation in the preview |
 | Teensy T41-R0C | Listed C480516 for six terminals. T41-R0D uses KF128-5.08-2P-AA (C474952), as on V2 |
+
+## Layout review 2026-12-28 (Nano V3)
+
+| Change | Disposition |
+|---|---|
+| New outline, 93.5 × 46 mm instead of 82 × 64 mm | Wider but lower, 18 % less area. The length of the Nano sets the height; the isolation gaps set most of the width |
+| Via-to-pad distance | At least 0.25 mm to every SMD pad, now a design rule. V2 had one overlap and 18 closer vias |
+| CAN isolation gap | 7.2 mm on every layer, now a design rule. The pad rows of the ISO1042 set the limit. V2 had 6.1 mm between its ground planes |
+| Planes | Inner 1 is ground and inner 2 is 5 V, split at the CAN barrier. No pour around the isoSPI cable side |
+| Circuit | Same parts, nets and firmware as V2, compared by script |
+| H2 and H3 | Both need nylon hardware, because the terminals moved closer to the holes |

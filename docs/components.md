@@ -4,7 +4,7 @@ This page covers the current revisions: the **Nano R4 adapter R0E** and the **Te
 
 ## Nano V2 stock check 2026-12-23
 
-Every line covers 10 boards. JLCPCB adds its own spares to the quote.
+V3 uses the same parts, so this table applies to it too. Every line covers 10 boards. JLCPCB adds its own spares to the quote.
 
 | Ref | MPN | JLCPCB | Per board | For 10 | Stock |
 |---|---|---|---:|---:|---:|
